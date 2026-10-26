@@ -1,6 +1,14 @@
 """Tests for eval/metrics.py — pure metric functions."""
 
-from linguaalayam.eval import hit_rate, hit_rate_at_1, intent_breakdown, mrr, tool_breakdown
+from linguaalayam.eval import (
+    bootstrap_ci,
+    hit_rate,
+    hit_rate_at_1,
+    intent_breakdown,
+    metric_intervals,
+    mrr,
+    tool_breakdown,
+)
 from linguaalayam.eval.metrics import QueryResult
 
 
@@ -139,3 +147,37 @@ class TestIntentBreakdown:
         assert breakdown["define"]["hit@1"] == 1.0
         assert breakdown["define"]["hit@k"] == 1.0
         assert breakdown["define"]["mrr"] == 1.0
+
+
+class TestBootstrapCI:
+    """bootstrap_ci interval behaviour."""
+
+    def test_empty_returns_zero_interval(self):
+        """No values gives a degenerate (0, 0) interval."""
+        assert bootstrap_ci([]) == (0.0, 0.0)
+
+    def test_constant_values_have_zero_width(self):
+        """All-hit input cannot vary under resampling."""
+        assert bootstrap_ci([1.0] * 20) == (1.0, 1.0)
+
+    def test_interval_brackets_the_mean_and_is_wide_for_small_n(self):
+        """A 10-query set at 50% hit rate should be far from a tight estimate."""
+        lo, hi = bootstrap_ci([1.0] * 5 + [0.0] * 5)
+        assert lo < 0.5 < hi
+        assert hi - lo > 0.4
+
+    def test_is_deterministic_for_a_given_seed(self):
+        """Repeated calls report the same interval."""
+        values = [1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0]
+        assert bootstrap_ci(values) == bootstrap_ci(values)
+
+
+class TestMetricIntervals:
+    """metric_intervals wires each metric to its per-query values."""
+
+    def test_keys_and_ordering(self):
+        """Every metric gets a lower bound no greater than its upper bound."""
+        results = [_result(), _result(hit1=False, rr=0.5), _result(hit1=False, hitk=False, rr=0.0)]
+        intervals = metric_intervals(results)
+        assert set(intervals) == {"hit@1", "hit@k", "mrr"}
+        assert all(lo <= hi for lo, hi in intervals.values())

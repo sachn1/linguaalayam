@@ -1,46 +1,412 @@
-{"query": "രാജപദം", "expected_headword": "രാജപദം", "intent": "ml_from_ml_exact", "source": null}
-{"query": "ശാബരി", "expected_headword": "ശാബരി", "intent": "ml_from_ml_exact", "source": null}
-{"query": "ജാനി", "expected_headword": "ജാനി", "intent": "ml_from_ml_exact", "source": null}
-{"query": "പൈശുനം", "expected_headword": "പൈശുനം", "intent": "ml_from_ml_exact", "source": null}
-{"query": "തഥാത്വം", "expected_headword": "തഥാത്വം", "intent": "ml_from_ml_exact", "source": null}
-{"query": "വരിപ്പണം", "expected_headword": "വരിപ്പണം", "intent": "ml_from_ml_exact", "source": null}
-{"query": "അകമുടയാൻ", "expected_headword": "അകമുടയാൻ", "intent": "ml_from_ml_exact", "source": null}
-{"query": "ധർമദേശകൻ", "expected_headword": "ധർമദേശകൻ", "intent": "ml_from_ml_exact", "source": null}
-{"query": "ആതിശയ്യം", "expected_headword": "ആതിശയ്യം", "intent": "ml_from_ml_exact", "source": null}
-{"query": "ഘ്രാണതർപ്പണം", "expected_headword": "ഘ്രാണതർപ്പണം", "intent": "ml_from_ml_exact", "source": null}
-{"query": "രാജാവിൻറെ സ്ഥിതി", "expected_headword": "രാജപദം", "intent": "ml_from_ml_semantic", "source": null}
-{"query": "ശബരന്മാർ സംസാരിച്ചിരുന്ന പ്രാകൃത ഭാഷ", "expected_headword": "ശാബരി", "intent": "ml_from_ml_semantic", "source": null}
-{"query": "\"ഭാര്യ. \"\"ജായ്\"\" എന്ന ശബ്ദം ബഹുവ്രീഹിസമാസത്തിൽ സ്വീകരിക്കുന്ന രൂപം\"", "expected_headword": "ജാനി", "intent": "ml_from_ml_semantic", "source": null}
-{"query": "ഏഷണി", "expected_headword": "പൈശുനം", "intent": "ml_from_ml_semantic", "source": null}
-{"query": "തഥാത", "expected_headword": "തഥാത്വം", "intent": "ml_from_ml_semantic", "source": null}
-{"query": "കരം", "expected_headword": "വരിപ്പണം", "intent": "ml_from_ml_semantic", "source": null}
-{"query": "ഹൃദയനാഥൻ, ഭർത്താവ്", "expected_headword": "അകമുടയാൻ", "intent": "ml_from_ml_semantic", "source": null}
-{"query": "ധർമം ഉപദേശിക്കുന്നയാൾ, ഗുരു", "expected_headword": "ധർമദേശകൻ", "intent": "ml_from_ml_semantic", "source": null}
-{"query": "അതിശയിക്കുന്ന അവസ്ഥ, അതിശയഭാവം, ആധിക്യം", "expected_headword": "ആതിശയ്യം", "intent": "ml_from_ml_semantic", "source": null}
-{"query": "സുഗന്ധം", "expected_headword": "ഘ്രാണതർപ്പണം", "intent": "ml_from_ml_semantic", "source": null}
-{"query": "നിഷ്പൗരുഷ", "expected_headword": "pusillanimous", "intent": "en_from_ml_exact", "source": null}
-{"query": "അലമാര", "expected_headword": "locker", "intent": "en_from_ml_exact", "source": null}
-{"query": "അനാഹൂത", "expected_headword": "uninvited", "intent": "en_from_ml_exact", "source": null}
-{"query": "ഘനീകരിക്കുക", "expected_headword": "boil something down", "intent": "en_from_ml_exact", "source": null}
-{"query": "അറിവ്", "expected_headword": "cognition", "intent": "en_from_ml_exact", "source": null}
-{"query": "സിംഹാസനം", "expected_headword": "throne", "intent": "en_from_ml_exact", "source": null}
-{"query": "ഉപദ്രവം", "expected_headword": "nuisance", "intent": "en_from_ml_exact", "source": null}
+{"query": "കരടം", "expected_headword": "കരടം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "അനന്താത്മാവ്", "expected_headword": "അനന്താത്മാവ്", "intent": "ml_from_ml_exact", "source": null}
+{"query": "സഞ്ജീവനം", "expected_headword": "സഞ്ജീവനം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "പ്രസൂതിക", "expected_headword": "പ്രസൂതിക", "intent": "ml_from_ml_exact", "source": null}
+{"query": "വിതഥം", "expected_headword": "വിതഥം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ആച്ഛോദനം", "expected_headword": "ആച്ഛോദനം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "സുഷ്ഠു", "expected_headword": "സുഷ്ഠു", "intent": "ml_from_ml_exact", "source": null}
+{"query": "നരഹത്യ", "expected_headword": "നരഹത്യ", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ഗ്രീവാളിക", "expected_headword": "ഗ്രീവാളിക", "intent": "ml_from_ml_exact", "source": null}
+{"query": "അധർമാത്മാവ്", "expected_headword": "അധർമാത്മാവ്", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ചുഞ്ചു", "expected_headword": "ചുഞ്ചു", "intent": "ml_from_ml_exact", "source": null}
+{"query": "കലം", "expected_headword": "കലം1", "intent": "ml_from_ml_exact", "source": null}
+{"query": "പകൽമണി", "expected_headword": "പകൽമണി", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ബദ്ധദൃഷ്ടി", "expected_headword": "ബദ്ധദൃഷ്ടി", "intent": "ml_from_ml_exact", "source": null}
+{"query": "മുന്നേറ്റം", "expected_headword": "മുന്നേറ്റം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "നിധ്വാനം", "expected_headword": "നിധ്വാനം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "പരിസരണം", "expected_headword": "പരിസരണം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "കർത്തൃപരിച്ഛദം", "expected_headword": "കർത്തൃപരിച്ഛദം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "വൈകൃത്യം", "expected_headword": "വൈകൃത്യം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "പത്രമാനം", "expected_headword": "പത്രമാനം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "പ്രതിഹസ്ത(ക)ൻ", "expected_headword": "പ്രതിഹസ്ത(ക)ൻ", "intent": "ml_from_ml_exact", "source": null}
+{"query": "പഴുതാര", "expected_headword": "പഴുതാര", "intent": "ml_from_ml_exact", "source": null}
+{"query": "വണിക്ക്", "expected_headword": "വണിക്ക്", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ഇന്ധനം", "expected_headword": "ഇന്ധനം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "വങ്കിലം", "expected_headword": "വങ്കിലം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ഇഞ്ച്", "expected_headword": "ഇഞ്ച്", "intent": "ml_from_ml_exact", "source": null}
+{"query": "അനാത്മ", "expected_headword": "അനാത്മ", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ഗീതായനം", "expected_headword": "ഗീതായനം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "മേനി", "expected_headword": "മേനി", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ജവനിക", "expected_headword": "ജവനിക", "intent": "ml_from_ml_exact", "source": null}
+{"query": "തണിമരം", "expected_headword": "തണിമരം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ജയധ്വജം", "expected_headword": "ജയധ്വജം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "കിംബഹു", "expected_headword": "കിംബഹു", "intent": "ml_from_ml_exact", "source": null}
+{"query": "പര്യുത്ഥാനം", "expected_headword": "പര്യുത്ഥാനം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "അശ്വേതിത", "expected_headword": "അശ്വേതിത", "intent": "ml_from_ml_exact", "source": null}
+{"query": "കവിയിടുക", "expected_headword": "കവിയിടുക", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ചുരുക്കുക", "expected_headword": "ചുരുക്കുക", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ആത്മവിശ്വാസം", "expected_headword": "ആത്മവിശ്വാസം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "അപരാന്തിക", "expected_headword": "അപരാന്തിക", "intent": "ml_from_ml_exact", "source": null}
+{"query": "കൂന", "expected_headword": "കൂന", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ചെഞ്ചന്ദനം", "expected_headword": "ചെഞ്ചന്ദനം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ഇണക്കം", "expected_headword": "ഇണക്കം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "കർമഘാതം", "expected_headword": "കർമഘാതം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ശപ്ത", "expected_headword": "ശപ്ത", "intent": "ml_from_ml_exact", "source": null}
+{"query": "പഞ്ചഭൗമം", "expected_headword": "പഞ്ചഭൗമം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ഉപരോധം, -രോധനം", "expected_headword": "ഉപരോധം, -രോധനം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "പ്രചുര", "expected_headword": "പ്രചുര", "intent": "ml_from_ml_exact", "source": null}
+{"query": "നരാശ(ന)ൻ", "expected_headword": "നരാശ(ന)ൻ", "intent": "ml_from_ml_exact", "source": null}
+{"query": "ഊരുപഗൂഢം, -പീഡം", "expected_headword": "ഊരുപഗൂഢം, -പീഡം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "സ്നാനഘട്ടം", "expected_headword": "സ്നാനഘട്ടം", "intent": "ml_from_ml_exact", "source": null}
+{"query": "കുങ്കുമപ്പൂവ്", "expected_headword": "കരടം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "പരബ്രഹ്മം", "expected_headword": "അനന്താത്മാവ്", "intent": "ml_from_ml_semantic", "source": null, "acceptable_headwords": ["പരബ്രഹ്മം"]}
+{"query": "നാലുകെട്ടുപുര", "expected_headword": "സഞ്ജീവനം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "പ്രസൂത2", "expected_headword": "പ്രസൂതിക", "intent": "ml_from_ml_semantic", "source": null, "acceptable_headwords": ["പ്രസൂത2"]}
+{"query": "അസത്യഭാഷണം", "expected_headword": "വിതഥം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "നായാട്ട്", "expected_headword": "ആച്ഛോദനം", "intent": "ml_from_ml_semantic", "source": null, "acceptable_headwords": ["നായാട്ട്"]}
+{"query": "ഭംഗിയായ", "expected_headword": "സുഷ്ഠു", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "മനുഷ്യനെ വധിക്കൽ", "expected_headword": "നരഹത്യ", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "കണ്ഠനാളം", "expected_headword": "ഗ്രീവാളിക", "intent": "ml_from_ml_semantic", "source": null, "acceptable_headwords": ["കണ്ഠനാളം"]}
+{"query": "പാപി, ദുഷ്ടൻ", "expected_headword": "അധർമാത്മാവ്", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "നീർച്ചീര", "expected_headword": "ചുഞ്ചു", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "രേവതി നക്ഷത്രം", "expected_headword": "കലം1", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "സൂര്യൻ", "expected_headword": "പകൽമണി", "intent": "ml_from_ml_semantic", "source": null, "acceptable_headwords": ["സൂര്യൻ"]}
+{"query": "ദൃഷ്ടിയുറപ്പിച്ചിരിക്കുന്ന", "expected_headword": "ബദ്ധദൃഷ്ടി", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "മുമ്പോട്ടുള്ള ഗതി", "expected_headword": "മുന്നേറ്റം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "ശബ്ദം", "expected_headword": "നിധ്വാനം", "intent": "ml_from_ml_semantic", "source": null, "acceptable_headwords": ["ശബ്ദം"]}
+{"query": "ചുറ്റിനടപ്പ്", "expected_headword": "പരിസരണം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "ഒരുവാക്യത്തിൽ കർത്താവിൻറെ വിശേഷണമായി കർത്താവിനോടൊത്തു നിൽക്കുന്ന ഭാഗം", "expected_headword": "കർത്തൃപരിച്ഛദം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "വൈലക്ഷണ്യം", "expected_headword": "വൈകൃത്യം", "intent": "ml_from_ml_semantic", "source": null, "acceptable_headwords": ["വൈലക്ഷണ്യം"]}
+{"query": "ഒപ്പനിരപ്പ്", "expected_headword": "പത്രമാനം", "intent": "ml_from_ml_semantic", "source": null, "acceptable_headwords": ["ഒപ്പനിരപ്പ്"]}
+{"query": "പ്രതിനിധി", "expected_headword": "പ്രതിഹസ്ത(ക)ൻ", "intent": "ml_from_ml_semantic", "source": null, "acceptable_headwords": ["പ്രതിനിധി"]}
+{"query": "വിഷമുള്ളതും നിരവധി കാലുകളുള്ളതുമായ ഒരുതരം ഇഴജന്തു", "expected_headword": "പഴുതാര", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "കച്ചവടക്കാരൻ", "expected_headword": "വണിക്ക്", "intent": "ml_from_ml_semantic", "source": null, "acceptable_headwords": ["കച്ചവടക്കാരൻ"]}
+{"query": "വിറക്, തീകത്തിക്കാനുള്ള സാധനം", "expected_headword": "ഇന്ധനം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "മുള്ള്", "expected_headword": "വങ്കിലം", "intent": "ml_from_ml_semantic", "source": null, "acceptable_headwords": ["മുള്ള്"]}
+{"query": "ഒരു അടിയുടെ പന്ത്രണ്ടിൽ ഒരു ഭാഗം (2.54 സെന്റീമീറ്റർ)", "expected_headword": "ഇഞ്ച്", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "ആത്മാവില്ലാത്ത, ആത്മാവിനെ സം ബന്ധിച്ചതല്ലാത്ത, ജഡരൂപമായ", "expected_headword": "അനാത്മ", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "സംഗീതോപകരണം (വീണ, പുല്ലാങ്കുഴൽ മുതലായവ)", "expected_headword": "ഗീതായനം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "ശരാശരി വസ്തു", "expected_headword": "മേനി", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "തിരശ്ശീല, യവനിക", "expected_headword": "ജവനിക", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "ക്ഷേത്രങ്ങളിൽ രഥോത്സവത്തിനുള്ള തേരു മുന്നോട്ടുനീക്കാൻ ഉപയോഗിക്കുന്ന തടി", "expected_headword": "തണിമരം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "വിജയത്തെ സൂചിപ്പിക്കുന്നകൊടി, കൊടിമരം", "expected_headword": "ജയധ്വജം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "എന്തിനേറെ? വളരെ എന്തിന്, എന്തിനധികം", "expected_headword": "കിംബഹു", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "എഴുന്നുനിൽപ്പ്", "expected_headword": "പര്യുത്ഥാനം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "വെളുപ്പിക്കപ്പെടാത്ത", "expected_headword": "അശ്വേതിത", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "ചേനയും കിഴങ്ങും മറ്റും നട്ടതിൻറെ മുകളിൽ ഇലകളിട്ടുമൂടുക", "expected_headword": "കവിയിടുക", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "വീതിയും നീളവും പരപ്പും കുറയത്തക്കവണ്ണം ഞൊറിയുകയോ മടക്കുകയോചെയ്യുക (തുണിയെന്നപോലെ)", "expected_headword": "ചുരുക്കുക", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "ആത്മപ്രത്യയം, സ്വന്തം കഴിവിനെപ്പറ്റിയുള്ള വിശ്വാസം", "expected_headword": "ആത്മവിശ്വാസം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "ഒരു മാത്രാവൃത്തം", "expected_headword": "അപരാന്തിക", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "വലിയ കളിമൺ ഭരണി, പാന", "expected_headword": "കൂന", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "രക്തചന്ദനം", "expected_headword": "ചെഞ്ചന്ദനം", "intent": "ml_from_ml_semantic", "source": null, "acceptable_headwords": ["രക്തചന്ദനം"]}
+{"query": "ഇഷ്ടം, ഒരുമിപ്പ്, സ്നേഹം ൻ പിണക്കം", "expected_headword": "ഇണക്കം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "ജോലിനിറുത്തിവെക്കൽ, പ്രവൃത്തി മുടക്ക്", "expected_headword": "കർമഘാതം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "ശപിക്കപ്പെട്ട", "expected_headword": "ശപ്ത", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "അഞ്ചുനിലകളുള്ള പ്രാസാദം", "expected_headword": "പഞ്ചഭൗമം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "തടസ്സം, തടങ്ങൽ", "expected_headword": "ഉപരോധം, -രോധനം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "നിറഞ്ഞ, വളരെയുള്ള", "expected_headword": "പ്രചുര", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "രാക്ഷസൻ, മനുഷ്യനെ തിന്നുന്നവൻ", "expected_headword": "നരാശ(ന)ൻ", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "തുടകൾ തമ്മിൽ അമർത്തിപ്പിടിച്ചുകൊണ്ടുള്ള ആലിംഗനം", "expected_headword": "ഊരുപഗൂഢം, -പീഡം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "കുളിക്കാനുള്ള കടവ്", "expected_headword": "സ്നാനഘട്ടം", "intent": "ml_from_ml_semantic", "source": null}
+{"query": "ബന്ധിക്കുക", "expected_headword": "interlock", "intent": "en_from_ml_exact", "source": null}
+{"query": "നിന്ദാവചനം", "expected_headword": "expletive", "intent": "en_from_ml_exact", "source": null}
+{"query": "കുറ്റപ്പെടുത്തുക", "expected_headword": "pick holes in", "intent": "en_from_ml_exact", "source": null}
+{"query": "ഭീഷണ", "expected_headword": "scary", "intent": "en_from_ml_exact", "source": null}
+{"query": "പ്രതികൃത", "expected_headword": "reciprocal", "intent": "en_from_ml_exact", "source": null}
+{"query": "അന്വേഷണം", "expected_headword": "enquiry", "intent": "en_from_ml_exact", "source": null}
+{"query": "ആക്കം", "expected_headword": "momentum", "intent": "en_from_ml_exact", "source": null}
+{"query": "പ്രത്യാശ", "expected_headword": "prospect", "intent": "en_from_ml_exact", "source": null}
+{"query": "ശബള", "expected_headword": "chequered", "intent": "en_from_ml_exact", "source": null}
+{"query": "നിക്ഷേപം", "expected_headword": "investment", "intent": "en_from_ml_exact", "source": null}
+{"query": "അപുഷ്ട", "expected_headword": "muted", "intent": "en_from_ml_exact", "source": null}
+{"query": "അർഹ്യ", "expected_headword": "eligible", "intent": "en_from_ml_exact", "source": null}
+{"query": "ബാഭ്രുക", "expected_headword": "bronzed", "intent": "en_from_ml_exact", "source": null}
+{"query": "അഖണ്ഡ", "expected_headword": "uninterrupted", "intent": "en_from_ml_exact", "source": null}
+{"query": "ഗ്രീഷ്മനിവാസം", "expected_headword": "conservatory", "intent": "en_from_ml_exact", "source": null}
+{"query": "ഏകാധിപതി", "expected_headword": "autocrat", "intent": "en_from_ml_exact", "source": null}
+{"query": "അതൃപ്ത", "expected_headword": "resentful", "intent": "en_from_ml_exact", "source": null}
+{"query": "ചേരുക", "expected_headword": "correlate", "intent": "en_from_ml_exact", "source": null}
+{"query": "വീഴുക", "expected_headword": "plump-2", "intent": "en_from_ml_exact", "source": null}
+{"query": "പവനചക്രം", "expected_headword": "tornado", "intent": "en_from_ml_exact", "source": null}
+{"query": "ഉപദേശകൻ", "expected_headword": "adviser", "intent": "en_from_ml_exact", "source": null}
 {"query": "വിഡ്ഢിത്തം", "expected_headword": "tomfoolery", "intent": "en_from_ml_exact", "source": null}
-{"query": "ധിക്കരിക്കുക", "expected_headword": "stand up to someone", "intent": "en_from_ml_exact", "source": null}
-{"query": "സാമന്ത", "expected_headword": "neighbouring", "intent": "en_from_ml_exact", "source": null}
-{"query": "പ്രതാപമുള്ളവൻ. (സ്ത്രീ.) പ്രതാപവതി", "expected_headword": "eminence", "intent": "en_from_ml_semantic", "source": null}
-{"query": "ഇരുളടഞ്ഞ, കറുത്ത, മങ്ങിയ", "expected_headword": "indiscernible", "intent": "en_from_ml_semantic", "source": null}
-{"query": "വെടിപ്പുകേട്", "expected_headword": "shambles", "intent": "en_from_ml_semantic", "source": null}
-{"query": "ആചാരം അനുസരിച്ച്, പതിവനുസരിച്ച്, കീഴ്വഴക്കം അനുസരിച്ച്", "expected_headword": "normally", "intent": "en_from_ml_semantic", "source": null}
-{"query": "ഇരുളടഞ്ഞ, കറുത്ത, മങ്ങിയ", "expected_headword": "lugubrious", "intent": "en_from_ml_semantic", "source": null}
-{"query": "അഹന്ത, തണ്ട്, ഡംഭ്, പൊങ്ങച്ചം", "expected_headword": "nerve", "intent": "en_from_ml_semantic", "source": null}
-{"query": "niṣpaൗruṣa", "expected_headword": "നിഷ്പൗരുഷ", "intent": "ml_from_manglish", "source": null}
-{"query": "alamāra", "expected_headword": "അലമാര", "intent": "ml_from_manglish", "source": null}
-{"query": "anāhūta", "expected_headword": "അനാഹൂത", "intent": "ml_from_manglish", "source": null}
-{"query": "ghanīkarikkuka", "expected_headword": "ഘനീകരിക്കുക", "intent": "ml_from_manglish", "source": null}
-{"query": "aṟiv", "expected_headword": "അറിവ്", "intent": "ml_from_manglish", "source": null}
-{"query": "siṁhāsanaṁ", "expected_headword": "സിംഹാസനം", "intent": "ml_from_manglish", "source": null}
-{"query": "upadravaṁ", "expected_headword": "ഉപദ്രവം", "intent": "ml_from_manglish", "source": null}
-{"query": "viḍḍhittaṁ", "expected_headword": "വിഡ്ഢിത്തം", "intent": "ml_from_manglish", "source": null}
-{"query": "dhikkarikkuka", "expected_headword": "ധിക്കരിക്കുക", "intent": "ml_from_manglish", "source": null}
-{"query": "sāmanta", "expected_headword": "സാമന്ത", "intent": "ml_from_manglish", "source": null}
+{"query": "പങ്ക്", "expected_headword": "helping", "intent": "en_from_ml_exact", "source": null}
+{"query": "അമ്പരപ്പ്", "expected_headword": "bemusement", "intent": "en_from_ml_exact", "source": null}
+{"query": "ഒഴിവ്", "expected_headword": "breather", "intent": "en_from_ml_exact", "source": null}
+{"query": "വികൃതം", "expected_headword": "lumbering", "intent": "en_from_ml_exact", "source": null}
+{"query": "ബാധിക്കുക", "expected_headword": "take effect", "intent": "en_from_ml_exact", "source": null}
+{"query": "വിവരിക്കുക", "expected_headword": "explain", "intent": "en_from_ml_exact", "source": null}
+{"query": "മെത്തുക", "expected_headword": "teem-1", "intent": "en_from_ml_exact", "source": null}
+{"query": "ഉപചരിക്കുക", "expected_headword": "regale", "intent": "en_from_ml_exact", "source": null}
+{"query": "ചിതറുക", "expected_headword": "disperse", "intent": "en_from_ml_exact", "source": null}
+{"query": "താപസൻ", "expected_headword": "hermit", "intent": "en_from_ml_exact", "source": null}
+{"query": "സംശയം", "expected_headword": "cynicism", "intent": "en_from_ml_exact", "source": null}
+{"query": "വിഭക്ത", "expected_headword": "in order", "intent": "en_from_ml_exact", "source": null}
+{"query": "കരിക്കെന്ന്", "expected_headword": "hotfoot", "intent": "en_from_ml_exact", "source": null}
+{"query": "ഭ്രമം", "expected_headword": "giddiness", "intent": "en_from_ml_exact", "source": null}
+{"query": "കമത്തുക", "expected_headword": "invert", "intent": "en_from_ml_exact", "source": null}
+{"query": "ആത്മനിയന്ത്രണം", "expected_headword": "composure", "intent": "en_from_ml_exact", "source": null}
+{"query": "ഉഷ്ണേതര", "expected_headword": "cool", "intent": "en_from_ml_exact", "source": null}
+{"query": "ജലസംഭരണി", "expected_headword": "tank", "intent": "en_from_ml_exact", "source": null}
+{"query": "കുറുകുറുക്കുക", "expected_headword": "wheeze", "intent": "en_from_ml_exact", "source": null}
+{"query": "സാഹസിക", "expected_headword": "incautious", "intent": "en_from_ml_exact", "source": null}
+{"query": "വ്യാകാരം", "expected_headword": "abnormality", "intent": "en_from_ml_exact", "source": null}
+{"query": "ചമയിക്കുക", "expected_headword": "get someone up", "intent": "en_from_ml_exact", "source": null}
+{"query": "വ്യാദേശിക്കുക", "expected_headword": "depute", "intent": "en_from_ml_exact", "source": null}
+{"query": "ജനം", "expected_headword": "population", "intent": "en_from_ml_exact", "source": null}
+{"query": "അദാന്ത", "expected_headword": "uncontrollable", "intent": "en_from_ml_exact", "source": null}
+{"query": "അന്വേഷകൻ", "expected_headword": "interviewer", "intent": "en_from_ml_exact", "source": null}
+{"query": "കാവൽക്കാരൻ", "expected_headword": "caretaker", "intent": "en_from_ml_exact", "source": null}
+{"query": "കുറ്റിക്കാരൻ", "expected_headword": "shopper", "intent": "en_from_ml_exact", "source": null}
+{"query": "നീർച്ചുഴി", "expected_headword": "tornado", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ആത്മപ്രത്യയം, സ്വന്തം കഴിവിനെപ്പറ്റിയുള്ള വിശ്വാസം", "expected_headword": "composure", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ഇരട്ടപിറന്ന", "expected_headword": "cool", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ഏതെങ്കിലും വസ്തുവിനെ താഴോട്ടുവീഴാതെ നിർത്തുന്നതിന് ഉപയോഗിക്കുന്ന ഊന്ന്", "expected_headword": "tank", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ഒരു പ്രഥാന കഥയുടെ അംഗമായി നിൽക്കുന്ന മറ്റൊരു കഥ", "expected_headword": "episode", "intent": "en_from_ml_semantic", "source": null}
+{"query": "നിവർന്നു ഞെളിഞ്ഞ് പട്ടാളക്കാരനെപ്പോലെ നടക്കൽ (പ്ര.) സായിപ്പിനെ കാണുമ്പോൾ കവാത്തു മറക്കുക = പഠിച്ചതു പരിശോധകൻറെ (മേലധികാരിയുടെ) മുമ്പിൽ മറന്നുപോകുക", "expected_headword": "parade", "intent": "en_from_ml_semantic", "source": null}
+{"query": "\"\"\"അൻ\"\" നോക്കുക. ഉരുണ്ടിരിക്കുന്ന, വർത്തുളാകാരമായ. (പ്ര.) ഉരുളൻ കല്ല്\"", "expected_headword": "circular", "intent": "en_from_ml_semantic", "source": null}
+{"query": "വീതിയും നീളവും പരപ്പും കുറയത്തക്കവണ്ണം ഞൊറിയുകയോ മടക്കുകയോചെയ്യുക (തുണിയെന്നപോലെ)", "expected_headword": "cut something short", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ആചാരം, നടപ്പ്", "expected_headword": "approach", "intent": "en_from_ml_semantic", "source": null}
+{"query": "വൃക്ഷത്തിൻറെ മുഖ്യ ശാഖ", "expected_headword": "verse", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ആസൂത്രകൻ", "expected_headword": "producer", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ഇല്ലായ്മ", "expected_headword": "negation", "intent": "en_from_ml_semantic", "source": null}
+{"query": "വീതിയും നീളവും പരപ്പും കുറയത്തക്കവണ്ണം ഞൊറിയുകയോ മടക്കുകയോചെയ്യുക (തുണിയെന്നപോലെ)", "expected_headword": "weaken", "intent": "en_from_ml_semantic", "source": null}
+{"query": "മുഖ്യഘടകം, ഏറ്റവുംപ്രധാനഭാഗം", "expected_headword": "artery", "intent": "en_from_ml_semantic", "source": null}
+{"query": "വേശ്യ", "expected_headword": "tavern", "intent": "en_from_ml_semantic", "source": null}
+{"query": "മനുഷ്യനെ വധിക്കൽ", "expected_headword": "genocide", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ഒറ്റിക്കാണം, ഒറ്റിക്കുള്ള പ്രതിഫലം, രഹസ്യമായി വാർത്തകൾ സംഭരിച്ചുകൊടുക്കുന്നതിനുള്ള പ്രതിഫലം", "expected_headword": "rent-1", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ആചാരം, നടപ്പ്", "expected_headword": "convention", "intent": "en_from_ml_semantic", "source": null}
+{"query": "മനുഷ്യനെ വധിക്കൽ", "expected_headword": "assassination", "intent": "en_from_ml_semantic", "source": null}
+{"query": "പപ്പടകപ്പുല്ല്", "expected_headword": "arms", "intent": "en_from_ml_semantic", "source": null}
+{"query": "സന്മാർഗം", "expected_headword": "remedy", "intent": "en_from_ml_semantic", "source": null}
+{"query": "കാലത്തിൻറെ അളവ്, കാലപരിമാണം", "expected_headword": "rhythm", "intent": "en_from_ml_semantic", "source": null}
+{"query": "പ്രഭാതത്തിൽ", "expected_headword": "by", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ചിത്തഭ്രമം", "expected_headword": "madness", "intent": "en_from_ml_semantic", "source": null}
+{"query": "നിലവിളി", "expected_headword": "notch", "intent": "en_from_ml_semantic", "source": null}
+{"query": "മാതിരി, മട്ട്, പെരുമാറ്റം, രീതി", "expected_headword": "legion", "intent": "en_from_ml_semantic", "source": null}
+{"query": "അന്നനാളം", "expected_headword": "gullet", "intent": "en_from_ml_semantic", "source": null}
+{"query": "സഹപാഠി, സമവയസ്കൻ", "expected_headword": "contemporary", "intent": "en_from_ml_semantic", "source": null}
+{"query": "വെള്ളപ്പൊക്കം", "expected_headword": "inundation", "intent": "en_from_ml_semantic", "source": null}
+{"query": "കാര്യം വിചാരിപ്പുക്കാരൻ", "expected_headword": "overseer", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ആചാരം, നടപ്പ്", "expected_headword": "move", "intent": "en_from_ml_semantic", "source": null}
+{"query": "മാർദവം", "expected_headword": "gloss-1", "intent": "en_from_ml_semantic", "source": null}
+{"query": "നശിച്ച, ഇല്ലാതായ, മരിച്ച", "expected_headword": "dead", "intent": "en_from_ml_semantic", "source": null}
+{"query": "അലവൻസ്, പടി, ക്ഷാമബത്ത, ദിവസബത്ത", "expected_headword": "fee", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ആചാരം, നടപ്പ്", "expected_headword": "sort", "intent": "en_from_ml_semantic", "source": null}
+{"query": "മുഷിഞ്ഞ, ചളിപറ്റിയ", "expected_headword": "dusty", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ആഗ്രഹമുള്ള", "expected_headword": "horny", "intent": "en_from_ml_semantic", "source": null}
+{"query": "വേശ്യ", "expected_headword": "beak", "intent": "en_from_ml_semantic", "source": null}
+{"query": "മാതിരി, മട്ട്, പെരുമാറ്റം, രീതി", "expected_headword": "wing", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ഒരിനം മത്സ്യം", "expected_headword": "crumb", "intent": "en_from_ml_semantic", "source": null}
+{"query": "കൊണ്ടുപോകാൻ സൗകര്യമുള്ള", "expected_headword": "light-2", "intent": "en_from_ml_semantic", "source": null}
+{"query": "മാതിരി, മട്ട്, പെരുമാറ്റം, രീതി", "expected_headword": "aggregate", "intent": "en_from_ml_semantic", "source": null}
+{"query": "സന്മാർഗം", "expected_headword": "manner", "intent": "en_from_ml_semantic", "source": null}
+{"query": "താൻ ബഹു സുന്ദരനാണെന്നു വിചാരിക്കുകയും അണിഞ്ഞൊരുങ്ങി നടക്കുകയും ചെയ്യുന്നവൻ", "expected_headword": "dandy", "intent": "en_from_ml_semantic", "source": null}
+{"query": "ശേഖരിക്കുക, സ്വരൂപിക്കുക", "expected_headword": "collect", "intent": "en_from_ml_semantic", "source": null}
+{"query": "വട്ടത്തിൽ കറക്കുക, ചക്രം തിരിക്കുക, കറക്കി വീശുക", "expected_headword": "wag-1", "intent": "en_from_ml_semantic", "source": null}
+{"query": "മാതിരി, മട്ട്, പെരുമാറ്റം, രീതി", "expected_headword": "galaxy", "intent": "en_from_ml_semantic", "source": null}
+{"query": "കിണറ്റിനടുത്തു കന്നുകാലികൾക്കു വെള്ളം കുടിക്കാനായി വയ്ക്കുന്ന കൽത്തൊട്ടി", "expected_headword": "vat", "intent": "en_from_ml_semantic", "source": null}
+{"query": "മാതിരി, മട്ട്, പെരുമാറ്റം, രീതി", "expected_headword": "plurality", "intent": "en_from_ml_semantic", "source": null}
+{"query": "അലവൻസ്, പടി, ക്ഷാമബത്ത, ദിവസബത്ത", "expected_headword": "grant", "intent": "en_from_ml_semantic", "source": null}
+{"query": "bandhikkuka", "expected_headword": "ബന്ധിക്കുക", "intent": "ml_from_manglish", "source": null}
+{"query": "nindaavachanam", "expected_headword": "നിന്ദാവചനം", "intent": "ml_from_manglish", "source": null}
+{"query": "kuttappetutthuka", "expected_headword": "കുറ്റപ്പെടുത്തുക", "intent": "ml_from_manglish", "source": null}
+{"query": "bheeshana", "expected_headword": "ഭീഷണ", "intent": "ml_from_manglish", "source": null}
+{"query": "prathikrutha", "expected_headword": "പ്രതികൃത", "intent": "ml_from_manglish", "source": null}
+{"query": "anveshanam", "expected_headword": "അന്വേഷണം", "intent": "ml_from_manglish", "source": null}
+{"query": "aakkam", "expected_headword": "ആക്കം", "intent": "ml_from_manglish", "source": null}
+{"query": "prathyaasha", "expected_headword": "പ്രത്യാശ", "intent": "ml_from_manglish", "source": null}
+{"query": "shabala", "expected_headword": "ശബള", "intent": "ml_from_manglish", "source": null}
+{"query": "nikshepam", "expected_headword": "നിക്ഷേപം", "intent": "ml_from_manglish", "source": null}
+{"query": "apushta", "expected_headword": "അപുഷ്ട", "intent": "ml_from_manglish", "source": null}
+{"query": "arhya", "expected_headword": "അർഹ്യ", "intent": "ml_from_manglish", "source": null}
+{"query": "baabhruka", "expected_headword": "ബാഭ്രുക", "intent": "ml_from_manglish", "source": null}
+{"query": "akhanda", "expected_headword": "അഖണ്ഡ", "intent": "ml_from_manglish", "source": null}
+{"query": "greeshmanivaasam", "expected_headword": "ഗ്രീഷ്മനിവാസം", "intent": "ml_from_manglish", "source": null}
+{"query": "ekaadhipathi", "expected_headword": "ഏകാധിപതി", "intent": "ml_from_manglish", "source": null}
+{"query": "athruptha", "expected_headword": "അതൃപ്ത", "intent": "ml_from_manglish", "source": null}
+{"query": "cheruka", "expected_headword": "ചേരുക", "intent": "ml_from_manglish", "source": null}
+{"query": "veezhuka", "expected_headword": "വീഴുക", "intent": "ml_from_manglish", "source": null}
+{"query": "pavanachakram", "expected_headword": "പവനചക്രം", "intent": "ml_from_manglish", "source": null}
+{"query": "upadeshakan", "expected_headword": "ഉപദേശകൻ", "intent": "ml_from_manglish", "source": null}
+{"query": "vidddittham", "expected_headword": "വിഡ്ഢിത്തം", "intent": "ml_from_manglish", "source": null}
+{"query": "panku", "expected_headword": "പങ്ക്", "intent": "ml_from_manglish", "source": null}
+{"query": "amparappu", "expected_headword": "അമ്പരപ്പ്", "intent": "ml_from_manglish", "source": null}
+{"query": "ozhiv", "expected_headword": "ഒഴിവ്", "intent": "ml_from_manglish", "source": null}
+{"query": "vikrutham", "expected_headword": "വികൃതം", "intent": "ml_from_manglish", "source": null}
+{"query": "baadhikkuka", "expected_headword": "ബാധിക്കുക", "intent": "ml_from_manglish", "source": null}
+{"query": "vivarikkuka", "expected_headword": "വിവരിക്കുക", "intent": "ml_from_manglish", "source": null}
+{"query": "metthuka", "expected_headword": "മെത്തുക", "intent": "ml_from_manglish", "source": null}
+{"query": "upacharikkuka", "expected_headword": "ഉപചരിക്കുക", "intent": "ml_from_manglish", "source": null}
+{"query": "chitharuka", "expected_headword": "ചിതറുക", "intent": "ml_from_manglish", "source": null}
+{"query": "thaapasan", "expected_headword": "താപസൻ", "intent": "ml_from_manglish", "source": null}
+{"query": "samshayam", "expected_headword": "സംശയം", "intent": "ml_from_manglish", "source": null}
+{"query": "vibhaktha", "expected_headword": "വിഭക്ത", "intent": "ml_from_manglish", "source": null}
+{"query": "karikkennu", "expected_headword": "കരിക്കെന്ന്", "intent": "ml_from_manglish", "source": null}
+{"query": "bhramam", "expected_headword": "ഭ്രമം", "intent": "ml_from_manglish", "source": null}
+{"query": "kamatthuka", "expected_headword": "കമത്തുക", "intent": "ml_from_manglish", "source": null}
+{"query": "aathmaniyanthnam", "expected_headword": "ആത്മനിയന്ത്രണം", "intent": "ml_from_manglish", "source": null}
+{"query": "ushnethara", "expected_headword": "ഉഷ്ണേതര", "intent": "ml_from_manglish", "source": null}
+{"query": "jalasambharani", "expected_headword": "ജലസംഭരണി", "intent": "ml_from_manglish", "source": null}
+{"query": "kurukurukkuka", "expected_headword": "കുറുകുറുക്കുക", "intent": "ml_from_manglish", "source": null}
+{"query": "saahasika", "expected_headword": "സാഹസിക", "intent": "ml_from_manglish", "source": null}
+{"query": "vyaakaaram", "expected_headword": "വ്യാകാരം", "intent": "ml_from_manglish", "source": null}
+{"query": "chamayikkuka", "expected_headword": "ചമയിക്കുക", "intent": "ml_from_manglish", "source": null}
+{"query": "vyaadeshikkuka", "expected_headword": "വ്യാദേശിക്കുക", "intent": "ml_from_manglish", "source": null}
+{"query": "janam", "expected_headword": "ജനം", "intent": "ml_from_manglish", "source": null}
+{"query": "adaantha", "expected_headword": "അദാന്ത", "intent": "ml_from_manglish", "source": null}
+{"query": "anveshakan", "expected_headword": "അന്വേഷകൻ", "intent": "ml_from_manglish", "source": null}
+{"query": "kaavalkkaaran", "expected_headword": "കാവൽക്കാരൻ", "intent": "ml_from_manglish", "source": null}
+{"query": "kuttikkaaran", "expected_headword": "കുറ്റിക്കാരൻ", "intent": "ml_from_manglish", "source": null}
+{"query": "ഇകന്നു", "expected_headword": "ഇകലുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ജ്വരിച്ചു", "expected_headword": "ജ്വരിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ചിളിഞ്ഞു", "expected_headword": "ചിളിയുക", "intent": "ml_from_inflected", "source": null}
+{"query": "യത്നിച്ചു", "expected_headword": "യത്നിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ഞാത്തി", "expected_headword": "ഞാത്തുക", "intent": "ml_from_inflected", "source": null}
+{"query": "വേശിച്ചു", "expected_headword": "വേശിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "കുത്തിമൂടി", "expected_headword": "കുത്തിമൂടുക", "intent": "ml_from_inflected", "source": null}
+{"query": "വടിഞ്ഞു", "expected_headword": "വടിയുക", "intent": "ml_from_inflected", "source": null}
+{"query": "നിഷദിച്ചു", "expected_headword": "നിഷദിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "തോന്നിച്ചു", "expected_headword": "തോന്നിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ചൊവച്ചു", "expected_headword": "ചൊവയ്ക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "പാരാളി", "expected_headword": "പാരാളുക", "intent": "ml_from_inflected", "source": null}
+{"query": "തിച്ചു", "expected_headword": "തിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "അനുതരിച്ചു", "expected_headword": "അനുതരിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "വീതി", "expected_headword": "വീതുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ആലോലിച്ചു", "expected_headword": "ആലോലിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "അവശേഷിച്ചു", "expected_headword": "അവശേഷിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "കൂപ്പുകുത്തി", "expected_headword": "കൂപ്പുകുത്തുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ചാത്തി", "expected_headword": "ചാത്തുക", "intent": "ml_from_inflected", "source": null}
+{"query": "കുറ്റപ്പെടുത്തി", "expected_headword": "കുറ്റപ്പെടുത്തുക", "intent": "ml_from_inflected", "source": null}
+{"query": "വിധ്വംസിച്ചു", "expected_headword": "വിധ്വംസിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "തെളിയിച്ചു", "expected_headword": "തെളിയിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ഉമ്മക്കമ്പൂട്ടി", "expected_headword": "ഉമ്മക്കമ്പൂട്ടുക", "intent": "ml_from_inflected", "source": null}
+{"query": "കഷ്ടിച്ചു", "expected_headword": "കഷ്ടിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "കെട്ടിപ്പെറുത്തു", "expected_headword": "കെട്ടിപ്പെറുക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ഉപക്രമിച്ചു", "expected_headword": "ഉപക്രമിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "മോറി", "expected_headword": "മോറുക", "intent": "ml_from_inflected", "source": null}
+{"query": "അപചയിച്ചു", "expected_headword": "അപചയിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "കെണിച്ചു", "expected_headword": "കെണിയ്ക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "വിശേഷിപ്പിച്ചു", "expected_headword": "വിശേഷിപ്പിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "കെറുവിച്ചു", "expected_headword": "കെറുവിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "പ്രതിഹരിച്ചു", "expected_headword": "പ്രതിഹരിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "വാറി", "expected_headword": "വാറുക", "intent": "ml_from_inflected", "source": null}
+{"query": "നടിച്ചു", "expected_headword": "നടിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "തരിപ്പിടിച്ചു", "expected_headword": "തരിപ്പിടിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "തിമിറി", "expected_headword": "തിമിറുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ദണ്ഡിച്ചു", "expected_headword": "ദണ്ഡിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "പെണ്ണുകെട്ടി", "expected_headword": "പെണ്ണുകെട്ടുക", "intent": "ml_from_inflected", "source": null}
+{"query": "പൂണിച്ചു", "expected_headword": "പൂണിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ഞാൺപൂട്ടി", "expected_headword": "ഞാൺപൂട്ടുക", "intent": "ml_from_inflected", "source": null}
+{"query": "തൊലഞ്ഞു", "expected_headword": "തൊലയുക", "intent": "ml_from_inflected", "source": null}
+{"query": "തികഴ്ത്തി", "expected_headword": "തികഴ്ത്തുക", "intent": "ml_from_inflected", "source": null}
+{"query": "വീതിച്ചു", "expected_headword": "വീതിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "വേച്ചു", "expected_headword": "വേയ്ക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ഉപഹരിച്ചു", "expected_headword": "ഉപഹരിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ഒഴിച്ചു", "expected_headword": "ഒഴിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "അസൂയിച്ചു", "expected_headword": "അസൂയിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "അഭിവദിച്ചു", "expected_headword": "അഭിവദിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "പടിയിച്ചു", "expected_headword": "പടിയിക്കുക", "intent": "ml_from_inflected", "source": null}
+{"query": "ഒന്നി", "expected_headword": "ഒന്നുക", "intent": "ml_from_inflected", "source": null}
+{"query": "kiyaaham", "expected_headword": "കിയാഹം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "apaakrutha", "expected_headword": "അപാകൃത", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "arutthi", "expected_headword": "അരുത്തി", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "oppal", "expected_headword": "ഒപ്പൽ", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "kanniyaakkam", "expected_headword": "കന്നിയാക്കം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "kompuvirutthi", "expected_headword": "കൊമ്പുവിരുത്തി", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "shaasitha", "expected_headword": "ശാസിത", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "vrukshakhandam", "expected_headword": "വൃക്ഷഖണ്ഡം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "maargam", "expected_headword": "മാർഗം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "kunthakkol", "expected_headword": "കുന്തക്കോൽ", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "chithradushkaram", "expected_headword": "ചിത്രദുഷ്കരം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "pavanan", "expected_headword": "പവനൻ", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "jaagarikkuka", "expected_headword": "ജാഗരിക്കുക", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "vaasayogam", "expected_headword": "വാസയോഗം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "prashaamam", "expected_headword": "പ്രശാമം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "nakra", "expected_headword": "നക്ര", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "syandana", "expected_headword": "സ്യന്ദന", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "kalaavaasana", "expected_headword": "കലാവാസന", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "chaarmanam", "expected_headword": "ചാർമണം", "intent": "ml_from_varnam_manglish", "source": null, "acceptable_headwords": ["ചാർമാനം"]}
+{"query": "chillaracchelav", "expected_headword": "ചില്ലറച്ചെലവ്", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "roobukam", "expected_headword": "രൂബുകം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "ardanan", "expected_headword": "അർദനൻ", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "nishprapancha", "expected_headword": "നിഷ്പ്രപഞ്ച", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "ekaanthara", "expected_headword": "ഏകാന്തര", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "aamgika", "expected_headword": "ആംഗിക", "intent": "ml_from_varnam_manglish", "source": null, "acceptable_headwords": ["ആംഗികം"]}
+{"query": "konkal", "expected_headword": "കോങ്കൽ", "intent": "ml_from_varnam_manglish", "source": null, "acceptable_headwords": ["കോങ്കാൽ"]}
+{"query": "lagnam", "expected_headword": "ലഗ്നം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "jeevashakthi", "expected_headword": "ജീവശക്തി", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "dharmamaargam", "expected_headword": "ധർമമാർഗം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "niramga", "expected_headword": "നിരംഗ", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "vigrahanam", "expected_headword": "വിഗ്രഹണം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "parashuraamakshethram", "expected_headword": "പരശുരാമക്ഷേത്രം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "sannathi", "expected_headword": "സന്നതി", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "kankamukham", "expected_headword": "കങ്കമുഖം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "greevaakarmam", "expected_headword": "ഗ്രീവാകർമം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "ampaatti", "expected_headword": "അമ്പാട്ടി", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "thanthuvaanam", "expected_headword": "തന്തുവാനം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "maarjaaran", "expected_headword": "മാർജാരൻ", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "aasvaadam", "expected_headword": "ആസ്വാദം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "kukkiri", "expected_headword": "കുക്കിറി", "intent": "ml_from_varnam_manglish", "source": null, "acceptable_headwords": ["കുക്കിരി"]}
+{"query": "raajashookam", "expected_headword": "രാജശൂകം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "moortthipooja", "expected_headword": "മൂർത്തിപൂജ", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "greeshma", "expected_headword": "ഗ്രീഷ്മ", "intent": "ml_from_varnam_manglish", "source": null, "acceptable_headwords": ["ഗ്രീഷ്മം"]}
+{"query": "utuppikkuka", "expected_headword": "ഉടുപ്പിക്കുക", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "gathavarsham", "expected_headword": "ഗതവർഷം", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "vaasi", "expected_headword": "വാസി", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "kottukol", "expected_headword": "കൊട്ടുകോൽ", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "varisamkhya", "expected_headword": "വരിസംഖ്യ", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "aajnjaapyan", "expected_headword": "ആജ്ഞാപ്യൻ", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "mukthvaa", "expected_headword": "മുക്ത്വാ", "intent": "ml_from_varnam_manglish", "source": null}
+{"query": "ഫ്ലൂബിഡോഡ", "expected_headword": null, "intent": "ml_true_negative", "source": null}
+{"query": "മനസ്സിന് സുഖം തോന്നുന്ന അവസ്ഥ", "expected_headword": "സന്തോഷം", "acceptable_headwords": ["ആനന്ദം", "ആഹ്ലാദം", "ഉല്ലാസം", "പ്രീതി", "സന്തുഷ്ടി", "ഹർഷം"], "intent": "ml_semantic_no_overlap", "source": "datuk"}
+{"query": "കസേരയിൽ ഇരിക്കുക", "expected_headword": "ഇരിക്കുക", "intent": "ml_polysemous_disambiguation", "source": "datuk"}
+{"query": "അറിവ് പകർന്നുനൽകുന്ന വഴികാട്ടി", "expected_headword": "അധ്യാപകൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "acceptable_headwords": ["ഗുരു", "ആചാര്യൻ", "ഗുരുനാഥൻ", "ഉപാധ്യായൻ", "ആശാൻ"], "review": "clean", "shared": []}
+{"query": "ആകാശത്തു നിന്ന് വെള്ളം താഴെ വീഴുന്നത്", "expected_headword": "മഴ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["വീഴു", "വെള്"]}
+{"query": "രാത്രി ആകാശത്ത് തിളങ്ങുന്ന വെള്ളിവെളിച്ചം", "expected_headword": "ചന്ദ്രൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "പകൽ വെളിച്ചം തരുന്ന ആകാശഗോളം", "expected_headword": "സൂര്യൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["ആകാശ"]}
+{"query": "വെള്ളത്തിൽ നീന്തി ജീവിക്കുന്ന ജന്തു", "expected_headword": "മത്സ്യം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഉറങ്ങുമ്പോൾ കാണുന്ന ദൃശ്യങ്ങൾ", "expected_headword": "സ്വപ്നം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഒരാളോട് തോന്നുന്ന ഇഷ്ടം", "expected_headword": "സ്നേഹം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["ഇഷ്ട"]}
+{"query": "അനുവാദമില്ലാതെ മറ്റുള്ളവരുടെ സാധനം അടിച്ചുമാറ്റുന്നവൻ", "expected_headword": "കള്ളൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ആരുമില്ലാതെ ഒറ്റയ്ക്കായ അവസ്ഥ", "expected_headword": "ഏകാന്തത", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ആഹാരം വേണമെന്ന് തോന്നുന്ന അവസ്ഥ", "expected_headword": "വിശപ്പ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["ആഹാര"]}
+{"query": "വയറു കാലിയാകുമ്പോൾ തോന്നുന്ന കൊതി", "expected_headword": "വിശപ്പ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ദാഹം മാറ്റാൻ കുടിക്കുന്നത്", "expected_headword": "വെള്ളം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "കുട്ടികൾ പഠിക്കാൻ പോകുന്ന സ്ഥാപനം", "expected_headword": "വിദ്യാലയം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഇരുട്ടിൽ വഴി കാണാൻ കത്തിക്കുന്നത്", "expected_headword": "വിളക്ക്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഒരിക്കലും തീരാത്തത്", "expected_headword": "അനന്തം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "പോരിൽ ഏർപ്പെടുന്ന ആൾ", "expected_headword": "യോദ്ധാവ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "നാട് ഭരിക്കുന്ന സ്ത്രീ", "expected_headword": "രാജ്ഞി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["സ്ത്"]}
+{"query": "ദൈവത്തെ വണങ്ങാൻ പോകുന്ന സ്ഥലം", "expected_headword": "ക്ഷേത്രം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["സ്ഥല"]}
+{"query": "പൂവിൽ നിന്ന് മധുരം ശേഖരിക്കുന്ന ചെറിയ പ്രാണി", "expected_headword": "തേനീച്ച", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["ശേഖര"]}
+{"query": "ചിറകുകൊണ്ട് പറക്കുന്ന ജീവി", "expected_headword": "പക്ഷി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["ജീവി"]}
+{"query": "ആകാശത്ത് പറക്കുന്ന തൂവലുള്ള ജീവി", "expected_headword": "പക്ഷി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["ജീവി"]}
+{"query": "പുഴയ്ക്ക് കുറുകെ കടക്കാൻ പണിയുന്നത്", "expected_headword": "പാലം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഇടിയോടൊപ്പം ആകാശത്ത് കാണുന്ന പ്രകാശം", "expected_headword": "മിന്നൽ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["പ്രക"]}
+{"query": "നെഞ്ചിടിപ്പ് കൂട്ടുന്ന പേടി", "expected_headword": "ഭയം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["പേടി"]}
+{"query": "കൂടെ പഠിക്കുന്നവൻ", "expected_headword": "സഹപാഠി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["കൂടെ", "പഠിക"]}
+{"query": "അച്ഛന്റെ അച്ഛൻ", "expected_headword": "മുത്തച്ഛൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["അച്ഛ"]}
+{"query": "വീട്ടിൽ പാചകം ചെയ്യുന്ന മുറി", "expected_headword": "അടുക്കള", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["പാചക"]}
+{"query": "പകൽ കഴിഞ്ഞ് ഇരുട്ടുന്ന സമയം", "expected_headword": "സന്ധ്യ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["സമയം"]}
+{"query": "പണം കൊടുത്ത് സാധനം വാങ്ങുന്ന സ്ഥലം", "expected_headword": "ചന്ത", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["സ്ഥല"]}
+{"query": "സാധനങ്ങൾ വിലപേശി വാങ്ങുന്ന തിരക്കുള്ള സ്ഥലം", "expected_headword": "ചന്ത", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["സ്ഥല"]}
+{"query": "ദേഹം വേദനിക്കുന്ന അസുഖം", "expected_headword": "രോഗം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഇഴഞ്ഞുനീങ്ങുന്ന വിഷമുള്ള ജന്തു", "expected_headword": "പാമ്പ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഉപ്പുരസമുള്ള വിശാലമായ ജലപ്പരപ്പ്", "expected_headword": "കടൽ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ആളുകൾ താമസിക്കുന്ന കെട്ടിടം", "expected_headword": "വീട്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "നമ്മോട് ഇഷ്ടത്തോടെ ഇടപഴകുന്ന കൂട്ടുകാരൻ", "expected_headword": "സുഹൃത്ത്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "നമുക്ക് ദോഷം വരണമെന്ന് ആഗ്രഹിക്കുന്നവൻ", "expected_headword": "ശത്രു", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "പണമില്ലാതെ കഷ്ടപ്പെടുന്നവൻ", "expected_headword": "ദരിദ്രൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ലോകത്തിലേക്ക് വരുന്ന നിമിഷം", "expected_headword": "ജനനം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "പാടത്ത് പണിയെടുക്കുന്നവൻ", "expected_headword": "കർഷകൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "നാം താമസിക്കുന്ന ഗ്രഹം", "expected_headword": "ഭൂമി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "അരി വേവിച്ചുണ്ടാക്കുന്ന ഭക്ഷണം", "expected_headword": "ചോറ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "മുഖം നോക്കാൻ ഉപയോഗിക്കുന്ന ചില്ല്", "expected_headword": "കണ്ണാടി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "പുഴയിൽ തുഴഞ്ഞു പോകുന്ന ചെറിയ വാഹനം", "expected_headword": "തോണി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "കാടിന്റെ രാജാവെന്ന് വിളിക്കുന്ന മൃഗം", "expected_headword": "സിംഹം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["മൃഗം"]}
+{"query": "വൃക്ഷങ്ങൾ ഇടതൂർന്നു വളരുന്ന പ്രദേശം", "expected_headword": "കാട്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["വളരു", "വൃക്"]}
+{"query": "നമ്മളെ പ്രസവിച്ച സ്ത്രീ", "expected_headword": "അമ്മ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["പ്രസ", "സ്ത്"]}
+{"query": "വിവാഹിതയായ സ്ത്രീയുടെ പങ്കാളി", "expected_headword": "ഭർത്താവ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["വിവാ"]}
+{"query": "നാടു ഭരിക്കുന്ന പുരുഷൻ", "expected_headword": "രാജാവ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["നാടു"]}
+{"query": "ധാരാളം സമ്പത്തുള്ളവൻ", "expected_headword": "ധനികൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["സമ്പ"]}
+{"query": "മനസ്സിനെ നോവിക്കുന്ന വികാരം", "expected_headword": "ദുഃഖം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["മനസ്"]}
+{"query": "ജീവൻ പോകുന്ന അവസ്ഥ", "expected_headword": "മരണം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["അവസ്"]}
+{"query": "രണ്ടുപേർ ദമ്പതികളാകുന്ന ചടങ്ങ്", "expected_headword": "വിവാഹം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["ദമ്പ"]}
+{"query": "ഭൂമിയിൽ വിളകൾ ഉണ്ടാക്കുന്ന പണി", "expected_headword": "കൃഷി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["ഭൂമി"]}
+{"query": "അസുഖം ചികിത്സിക്കുന്നയാൾ", "expected_headword": "വൈദ്യൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["ചികി"]}
+{"query": "സാധനങ്ങൾ വാങ്ങാൻ ഉപയോഗിക്കുന്നത്", "expected_headword": "പണം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["വാങ്", "സാധന"]}
+{"query": "രാത്രി ആകാശത്ത് മിന്നിത്തിളങ്ങുന്ന ബിന്ദു", "expected_headword": "നക്ഷത്രം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["ആകാശ"]}
+{"query": "വായു വേഗത്തിൽ നീങ്ങുന്നത്", "expected_headword": "കാറ്റ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["വായു"]}
+{"query": "ചെടിയിൽ വിരിഞ്ഞു സുഗന്ധം പരത്തുന്നത്", "expected_headword": "പൂവ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["വിരി"]}
+{"query": "കറിക്ക് രുചി കൂട്ടുന്ന വെളുത്ത തരി", "expected_headword": "ഉപ്പ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["കൂട്", "വെളു"]}

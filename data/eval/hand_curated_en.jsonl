@@ -1,0 +1,70 @@
+{"query": "zibbernaut", "expected_headword": null, "intent": "en_true_negative", "source": null}
+{"query": "feeling extremely joyful", "expected_headword": "happy", "intent": "en_semantic_no_overlap", "source": "ekkurup"}
+{"query": "the person who flies an aircraft", "expected_headword": "pilot", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "frozen water falling from clouds", "expected_headword": "snow", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "cold white fluff from sky", "expected_headword": "snow", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a large body of salt water", "expected_headword": "ocean", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["larg"]}
+{"query": "a vehicle with two wheels you pedal", "expected_headword": "bicycle", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["peda", "whee"]}
+{"query": "a person who teaches students", "expected_headword": "teacher", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["teac"]}
+{"query": "a very light rainfall", "expected_headword": "drizzle", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["ligh", "rain"]}
+{"query": "to sleep briefly during the day", "expected_headword": "nap", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["slee"]}
+{"query": "a room where food is cooked", "expected_headword": "kitchen", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["cook"]}
+{"query": "someone who takes things that are not theirs", "expected_headword": "thief", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "to speak very quietly", "expected_headword": "whisper", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["spea"]}
+{"query": "an object used to open a lock", "expected_headword": "key", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["open"]}
+{"query": "extremely hungry", "expected_headword": "starving", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["hung"]}
+{"query": "a long journey by ship", "expected_headword": "voyage", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["jour"]}
+{"query": "a ceremony where two people marry", "expected_headword": "wedding", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["marr"]}
+{"query": "the study of past events", "expected_headword": "history", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["even", "past", "stud"]}
+{"query": "to look fixedly for a long time", "expected_headword": "stare", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "an animal kept for its wool", "expected_headword": "sheep", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["wool"]}
+{"query": "feeling very worried about what might happen", "expected_headword": "anxious", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["worr"]}
+{"query": "a path through the forest", "expected_headword": "trail", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["path"]}
+{"query": "not able to see", "expected_headword": "blind", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a feeling of great happiness", "expected_headword": "joy", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["grea", "happ"]}
+{"query": "to make something clean using soap", "expected_headword": "wash", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["clea", "make"]}
+{"query": "a strong wish to have something", "expected_headword": "desire", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["have", "wish"]}
+{"query": "water falling from the sky", "expected_headword": "rain", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["fall"]}
+{"query": "a person who cooks professionally", "expected_headword": "chef", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["cook"]}
+{"query": "the edge where land meets the sea", "expected_headword": "coast", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "being unwilling to spend money", "expected_headword": "stingy", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["mone"]}
+{"query": "a sudden shaking of the ground", "expected_headword": "earthquake", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["shak"]}
+{"query": "to go up a hill using your hands and feet", "expected_headword": "climb", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "the opposite of true", "expected_headword": "false", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a handheld canopy used to stay dry outdoors", "expected_headword": "umbrella", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a very high natural elevation of land", "expected_headword": "mountain", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "land completely surrounded by water", "expected_headword": "island", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a baked staple made from flour and yeast", "expected_headword": "bread", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a sweet golden substance made by bees", "expected_headword": "honey", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "unwilling to put in any effort", "expected_headword": "lazy", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "always ready to give more than expected", "expected_headword": "generous", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "not thinking of oneself as superior", "expected_headword": "humble", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a ceremony for someone who has passed away", "expected_headword": "funeral", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "someone invited to stay at your home", "expected_headword": "guest", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "one who grows crops on land", "expected_headword": "farmer", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "to stop being angry at someone for a wrong", "expected_headword": "forgive", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a glass surface in which you can see yourself", "expected_headword": "mirror", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["glas", "surf"]}
+{"query": "a structure that lets you cross a river", "expected_headword": "bridge", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["cros"]}
+{"query": "a large area thickly covered with trees", "expected_headword": "forest", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["tree"]}
+{"query": "a natural stream flowing toward the sea", "expected_headword": "river", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["stre"]}
+{"query": "a long blade carried by a knight", "expected_headword": "sword", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["blad"]}
+{"query": "a body temperature higher than normal", "expected_headword": "fever", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["high", "temp"]}
+{"query": "something swallowed to cure an illness", "expected_headword": "medicine", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["cure"]}
+{"query": "showing no fear in the face of danger", "expected_headword": "brave", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["face", "fear"]}
+{"query": "clever in a sly deceitful way", "expected_headword": "cunning", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["clev", "dece"]}
+{"query": "sad because of having no company", "expected_headword": "lonely", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["comp"]}
+{"query": "an angry argument between people", "expected_headword": "quarrel", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["argu"]}
+{"query": "a joyful public celebration held yearly", "expected_headword": "festival", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["cele"]}
+{"query": "a place where criminals are locked up", "expected_headword": "prison", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["lock"]}
+{"query": "a person who sews clothes to measure", "expected_headword": "tailor", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["clot"]}
+{"query": "a person who makes wooden furniture", "expected_headword": "carpenter", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["make", "wood"]}
+{"query": "someone who asks strangers for money to live", "expected_headword": "beggar", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["some"]}
+{"query": "the gathering of ripe crops", "expected_headword": "harvest", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["crop", "gath"]}
+{"query": "the moment the sun first appears in the morning", "expected_headword": "sunrise", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["firs", "morn"]}
+{"query": "the faint light just after the sun goes down", "expected_headword": "twilight", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["ligh"]}
+{"query": "thick cloud near the ground that reduces visibility", "expected_headword": "fog", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["clou"]}
+{"query": "violent weather with strong wind and heavy showers", "expected_headword": "storm", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["show", "wind"]}
+{"query": "an overflow of water onto dry land", "expected_headword": "flood", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["over"]}
+{"query": "to act dishonestly for personal gain", "expected_headword": "cheat", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["gain"]}
+{"query": "to take something with a promise to return it", "expected_headword": "borrow", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["take", "with"]}
+{"query": "feeling pleased about your own achievements", "expected_headword": "proud", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["plea"]}

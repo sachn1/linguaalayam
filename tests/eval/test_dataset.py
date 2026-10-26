@@ -89,3 +89,16 @@ def test_returns_eval_query_instances(tmp_path):
     p = _write_jsonl(tmp_path / "q.jsonl", [{"query": "run", "expected_headword": "run"}])
     queries = load_dataset(p)
     assert all(isinstance(q, EvalQuery) for q in queries)
+
+
+def test_blocked_intents_skipped_by_default(tmp_path):
+    """load_dataset should drop blocked intents unless include_blocked is set."""
+    p = _write_jsonl(
+        tmp_path / "q.jsonl",
+        [
+            {"query": "a", "expected_headword": "x", "intent": "en_from_ml_exact"},
+            {"query": "b", "expected_headword": "y", "intent": "ml_from_ml_exact"},
+        ],
+    )
+    assert [q.query for q in load_dataset(p)] == ["b"]
+    assert [q.query for q in load_dataset(p, include_blocked=True)] == ["a", "b"]

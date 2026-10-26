@@ -52,7 +52,7 @@ def _build_entries() -> list[OlamEntry]:
     dataset = load_dataset(
         Path(__file__).resolve().parent.parent.parent / "data/eval/queries.jsonl"
     )
-    needed = {q.expected_headword.lower() for q in dataset}
+    needed = {q.expected_headword.lower() for q in dataset if q.expected_headword is not None}
 
     entries = []
     for headword in needed:

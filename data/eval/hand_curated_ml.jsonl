@@ -1,0 +1,62 @@
+{"query": "ഫ്ലൂബിഡോഡ", "expected_headword": null, "intent": "ml_true_negative", "source": null}
+{"query": "മനസ്സിന് സുഖം തോന്നുന്ന അവസ്ഥ", "expected_headword": "സന്തോഷം", "acceptable_headwords": ["ആനന്ദം", "ആഹ്ലാദം", "ഉല്ലാസം", "പ്രീതി", "സന്തുഷ്ടി", "ഹർഷം"], "intent": "ml_semantic_no_overlap", "source": "datuk"}
+{"query": "കസേരയിൽ ഇരിക്കുക", "expected_headword": "ഇരിക്കുക", "intent": "ml_polysemous_disambiguation", "source": "datuk"}
+{"query": "അറിവ് പകർന്നുനൽകുന്ന വഴികാട്ടി", "expected_headword": "അധ്യാപകൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "acceptable_headwords": ["ഗുരു", "ആചാര്യൻ", "ഗുരുനാഥൻ", "ഉപാധ്യായൻ", "ആശാൻ"], "review": "clean", "shared": []}
+{"query": "ആകാശത്തു നിന്ന് വെള്ളം താഴെ വീഴുന്നത്", "expected_headword": "മഴ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["വീഴു", "വെള്"]}
+{"query": "രാത്രി ആകാശത്ത് തിളങ്ങുന്ന വെള്ളിവെളിച്ചം", "expected_headword": "ചന്ദ്രൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "പകൽ വെളിച്ചം തരുന്ന ആകാശഗോളം", "expected_headword": "സൂര്യൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["ആകാശ"]}
+{"query": "വെള്ളത്തിൽ നീന്തി ജീവിക്കുന്ന ജന്തു", "expected_headword": "മത്സ്യം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഉറങ്ങുമ്പോൾ കാണുന്ന ദൃശ്യങ്ങൾ", "expected_headword": "സ്വപ്നം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഒരാളോട് തോന്നുന്ന ഇഷ്ടം", "expected_headword": "സ്നേഹം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["ഇഷ്ട"]}
+{"query": "അനുവാദമില്ലാതെ മറ്റുള്ളവരുടെ സാധനം അടിച്ചുമാറ്റുന്നവൻ", "expected_headword": "കള്ളൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ആരുമില്ലാതെ ഒറ്റയ്ക്കായ അവസ്ഥ", "expected_headword": "ഏകാന്തത", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ആഹാരം വേണമെന്ന് തോന്നുന്ന അവസ്ഥ", "expected_headword": "വിശപ്പ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["ആഹാര"]}
+{"query": "വയറു കാലിയാകുമ്പോൾ തോന്നുന്ന കൊതി", "expected_headword": "വിശപ്പ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ദാഹം മാറ്റാൻ കുടിക്കുന്നത്", "expected_headword": "വെള്ളം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "കുട്ടികൾ പഠിക്കാൻ പോകുന്ന സ്ഥാപനം", "expected_headword": "വിദ്യാലയം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഇരുട്ടിൽ വഴി കാണാൻ കത്തിക്കുന്നത്", "expected_headword": "വിളക്ക്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഒരിക്കലും തീരാത്തത്", "expected_headword": "അനന്തം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "പോരിൽ ഏർപ്പെടുന്ന ആൾ", "expected_headword": "യോദ്ധാവ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "നാട് ഭരിക്കുന്ന സ്ത്രീ", "expected_headword": "രാജ്ഞി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["സ്ത്"]}
+{"query": "ദൈവത്തെ വണങ്ങാൻ പോകുന്ന സ്ഥലം", "expected_headword": "ക്ഷേത്രം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["സ്ഥല"]}
+{"query": "പൂവിൽ നിന്ന് മധുരം ശേഖരിക്കുന്ന ചെറിയ പ്രാണി", "expected_headword": "തേനീച്ച", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["ശേഖര"]}
+{"query": "ചിറകുകൊണ്ട് പറക്കുന്ന ജീവി", "expected_headword": "പക്ഷി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["ജീവി"]}
+{"query": "ആകാശത്ത് പറക്കുന്ന തൂവലുള്ള ജീവി", "expected_headword": "പക്ഷി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["ജീവി"]}
+{"query": "പുഴയ്ക്ക് കുറുകെ കടക്കാൻ പണിയുന്നത്", "expected_headword": "പാലം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഇടിയോടൊപ്പം ആകാശത്ത് കാണുന്ന പ്രകാശം", "expected_headword": "മിന്നൽ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["പ്രക"]}
+{"query": "നെഞ്ചിടിപ്പ് കൂട്ടുന്ന പേടി", "expected_headword": "ഭയം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["പേടി"]}
+{"query": "കൂടെ പഠിക്കുന്നവൻ", "expected_headword": "സഹപാഠി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["കൂടെ", "പഠിക"]}
+{"query": "അച്ഛന്റെ അച്ഛൻ", "expected_headword": "മുത്തച്ഛൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["അച്ഛ"]}
+{"query": "വീട്ടിൽ പാചകം ചെയ്യുന്ന മുറി", "expected_headword": "അടുക്കള", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["പാചക"]}
+{"query": "പകൽ കഴിഞ്ഞ് ഇരുട്ടുന്ന സമയം", "expected_headword": "സന്ധ്യ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["സമയം"]}
+{"query": "പണം കൊടുത്ത് സാധനം വാങ്ങുന്ന സ്ഥലം", "expected_headword": "ചന്ത", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["സ്ഥല"]}
+{"query": "സാധനങ്ങൾ വിലപേശി വാങ്ങുന്ന തിരക്കുള്ള സ്ഥലം", "expected_headword": "ചന്ത", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "accepted_overlap", "shared": ["സ്ഥല"]}
+{"query": "ദേഹം വേദനിക്കുന്ന അസുഖം", "expected_headword": "രോഗം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഇഴഞ്ഞുനീങ്ങുന്ന വിഷമുള്ള ജന്തു", "expected_headword": "പാമ്പ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ഉപ്പുരസമുള്ള വിശാലമായ ജലപ്പരപ്പ്", "expected_headword": "കടൽ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ആളുകൾ താമസിക്കുന്ന കെട്ടിടം", "expected_headword": "വീട്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "നമ്മോട് ഇഷ്ടത്തോടെ ഇടപഴകുന്ന കൂട്ടുകാരൻ", "expected_headword": "സുഹൃത്ത്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "നമുക്ക് ദോഷം വരണമെന്ന് ആഗ്രഹിക്കുന്നവൻ", "expected_headword": "ശത്രു", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "പണമില്ലാതെ കഷ്ടപ്പെടുന്നവൻ", "expected_headword": "ദരിദ്രൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "ലോകത്തിലേക്ക് വരുന്ന നിമിഷം", "expected_headword": "ജനനം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "പാടത്ത് പണിയെടുക്കുന്നവൻ", "expected_headword": "കർഷകൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "നാം താമസിക്കുന്ന ഗ്രഹം", "expected_headword": "ഭൂമി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "അരി വേവിച്ചുണ്ടാക്കുന്ന ഭക്ഷണം", "expected_headword": "ചോറ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "മുഖം നോക്കാൻ ഉപയോഗിക്കുന്ന ചില്ല്", "expected_headword": "കണ്ണാടി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "പുഴയിൽ തുഴഞ്ഞു പോകുന്ന ചെറിയ വാഹനം", "expected_headword": "തോണി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "clean", "shared": []}
+{"query": "കാടിന്റെ രാജാവെന്ന് വിളിക്കുന്ന മൃഗം", "expected_headword": "സിംഹം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["മൃഗം"]}
+{"query": "വൃക്ഷങ്ങൾ ഇടതൂർന്നു വളരുന്ന പ്രദേശം", "expected_headword": "കാട്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["വളരു", "വൃക്"]}
+{"query": "നമ്മളെ പ്രസവിച്ച സ്ത്രീ", "expected_headword": "അമ്മ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["പ്രസ", "സ്ത്"]}
+{"query": "വിവാഹിതയായ സ്ത്രീയുടെ പങ്കാളി", "expected_headword": "ഭർത്താവ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["വിവാ"]}
+{"query": "നാടു ഭരിക്കുന്ന പുരുഷൻ", "expected_headword": "രാജാവ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["നാടു"]}
+{"query": "ധാരാളം സമ്പത്തുള്ളവൻ", "expected_headword": "ധനികൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["സമ്പ"]}
+{"query": "മനസ്സിനെ നോവിക്കുന്ന വികാരം", "expected_headword": "ദുഃഖം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["മനസ്"]}
+{"query": "ജീവൻ പോകുന്ന അവസ്ഥ", "expected_headword": "മരണം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["അവസ്"]}
+{"query": "രണ്ടുപേർ ദമ്പതികളാകുന്ന ചടങ്ങ്", "expected_headword": "വിവാഹം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["ദമ്പ"]}
+{"query": "ഭൂമിയിൽ വിളകൾ ഉണ്ടാക്കുന്ന പണി", "expected_headword": "കൃഷി", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["ഭൂമി"]}
+{"query": "അസുഖം ചികിത്സിക്കുന്നയാൾ", "expected_headword": "വൈദ്യൻ", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["ചികി"]}
+{"query": "സാധനങ്ങൾ വാങ്ങാൻ ഉപയോഗിക്കുന്നത്", "expected_headword": "പണം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["വാങ്", "സാധന"]}
+{"query": "രാത്രി ആകാശത്ത് മിന്നിത്തിളങ്ങുന്ന ബിന്ദു", "expected_headword": "നക്ഷത്രം", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["ആകാശ"]}
+{"query": "വായു വേഗത്തിൽ നീങ്ങുന്നത്", "expected_headword": "കാറ്റ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["വായു"]}
+{"query": "ചെടിയിൽ വിരിഞ്ഞു സുഗന്ധം പരത്തുന്നത്", "expected_headword": "പൂവ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["വിരി"]}
+{"query": "കറിക്ക് രുചി കൂട്ടുന്ന വെളുത്ത തരി", "expected_headword": "ഉപ്പ്", "intent": "ml_semantic_no_overlap", "source": "datuk", "review": "overlap", "shared": ["കൂട്", "വെളു"]}

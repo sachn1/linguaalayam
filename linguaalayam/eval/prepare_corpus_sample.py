@@ -41,7 +41,11 @@ def _build_url() -> str:
 
 
 def _load_expected_headwords() -> set[str]:
-    """Collect all expected_headword values from the eval query files."""
+    """Collect all expected_headword values from the eval query files.
+
+    True-negative queries have no expected_headword (``None``) and
+    contribute nothing to pin — there's no answer to guarantee inclusion of.
+    """
     headwords: set[str] = set()
     for path in _QUERY_FILES:
         p = Path(path)
@@ -49,8 +53,11 @@ def _load_expected_headwords() -> set[str]:
             continue
         for line in p.read_text(encoding="utf-8").splitlines():
             line = line.strip()
-            if line:
-                headwords.add(json.loads(line)["expected_headword"].lower())
+            if not line:
+                continue
+            expected = json.loads(line)["expected_headword"]
+            if expected is not None:
+                headwords.add(expected.lower())
     return headwords
 
 
