@@ -40,3 +40,28 @@ class TestAnalyseWord:
         labels = analyse_word("നിന്ദിക്കുന്നു")
         assert labels
         assert any("നിന്ദിക്കുക" in label for label in labels)
+
+
+class TestChilluWords:
+    """Words ending in an atomic chillu are analysed as typed, not as case-inflected forms."""
+
+    def test_word_ending_in_chillu_n_is_not_labelled_dative(self):
+        """A proper noun ending in ൻ keeps its plain noun labels."""
+        assert analyse_word("രാമൻ") == ["noun", "proper noun"]
+
+    def test_pronoun_ending_in_chillu_n_is_not_labelled_dative(self):
+        """A pronoun ending in ൻ gets no dative label."""
+        labels = analyse_word("അവൻ")
+        assert labels and not any("dative" in label for label in labels)
+
+    def test_chillu_l_headword_resolves_to_itself(self):
+        """A base noun ending in ൽ is its own lemma."""
+        assert get_lemma("പകൽ") == "പകൽ"
+
+    def test_chillu_l_word_that_was_unanalysable_is_now_analysed(self):
+        """A word ending in ൾ that the old rewrite made unanalysable now gets an analysis."""
+        assert analyse_word("മകൾ") is not None
+
+    def test_legacy_zwj_spelling_matches_the_atomic_chillu(self):
+        """The old consonant-virama-ZWJ spelling resolves to the atomic chillu lemma."""
+        assert get_lemma("അവന്\u200d") == "അവൻ"

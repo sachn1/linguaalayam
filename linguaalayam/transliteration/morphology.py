@@ -42,9 +42,6 @@ _FEATURES = {
 
 _TAG_RE = re.compile(r"<([^>]+)>")
 
-# Atomic chillu characters (U+0D7A–U+0D7F) → base + virama, which mlmorph expects.
-_CHILLU = str.maketrans({"ൺ": "ണ്", "ൻ": "ന്", "ർ": "ര്", "ൽ": "ല്", "ൾ": "ള്", "ൿ": "ക്"})
-
 
 def _get_analyser():
     """Return the module-level mlmorph Analyser singleton, creating it on first call."""
@@ -58,7 +55,7 @@ def _get_analyser():
 def _analyse(word: str) -> tuple[tuple[str, int], ...] | None:
     """Return the raw mlmorph FST analyses for `word` as (analysis, weight) pairs, or None."""
     try:
-        results = _get_analyser().analyse(word.translate(_CHILLU))
+        results = _get_analyser().analyse(word)
     except Exception:
         return None
     return tuple(results) if results else None
