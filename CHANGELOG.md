@@ -1,3 +1,9 @@
+## v2.15.2 (2026-12-31)
+
+### Fix
+
+- stop rewriting chillu letters and show only reliable mlmorph labels (#55)
+
 ## v2.15.1 (2026-12-31)
 
 ### Fix
