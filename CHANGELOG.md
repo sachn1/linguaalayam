@@ -1,3 +1,9 @@
+## v2.15.1 (2026-12-31)
+
+### Fix
+
+- make edit-distance fuzzy search case-insensitive (#54)
+
 ## v2.15.0 (2026-10-19)
 
 ### Fix
