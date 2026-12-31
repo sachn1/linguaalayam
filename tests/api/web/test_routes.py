@@ -284,7 +284,13 @@ def test_search_decomposes_a_two_word_confident_query_once_ai_is_enabled(client,
 
 def test_search_no_ai_hint_when_ai_already_enabled(client, mock_tools, dict_result_factory):
     """No hint should show once AI Answer is already on — the answer card takes its place."""
-    mock_tools.fuzzy_lookup.return_value = [dict_result_factory(match_type="exact")]
+    # The full multi-word meta-sentence isn't itself a real headword (only
+    # its individual words can confidently match) — an unconditional mock
+    # here would make the whole sentence look like an exact dictionary
+    # entry, which isn't realistic for any sentence like this.
+    mock_tools.fuzzy_lookup.side_effect = lambda query, **_: (
+        [] if " " in query else [dict_result_factory(match_type="exact")]
+    )
     mock_llm = MagicMock()
     grounded_answer = GroundedAnswer(answer="synthesized answer", words=[])
     mock_llm.extract_structured.side_effect = extract_structured_side_effect(
@@ -503,6 +509,37 @@ def test_search_decomposes_a_declarative_sentence_understand_query_collapsed_to_
         )
     assert r.status_code == 200
     assert "national parks are protected areas" in r.text
+
+
+def test_search_prefers_confident_whole_phrase_over_irrelevant_word_decomposition(
+    client, mock_tools
+):
+    """A real multi-word headword (e.g. 'Mexican mint', an Olam entry) must win over
+    per-word decomposition finding something for an unrelated sense of one word
+    (e.g. 'mint' alone meaning coinage) — the whole-phrase match is strictly correct."""
+
+    def fuzzy_side_effect(query, **_):
+        if query == "Mexican mint":
+            return [_entry("Mexican mint", "a herb", source="olam_enml")]
+        if query == "mint":
+            return [_entry("mint", "a place for making coins", source="olam_enml")]
+        return []
+
+    mock_tools.fuzzy_lookup.side_effect = fuzzy_side_effect
+    mock_llm = MagicMock()
+    mock_llm.extract_structured.side_effect = extract_structured_side_effect(
+        "Mexican mint", GroundedAnswer(answer="", words=[])
+    )
+    mock_llm.complete.return_value = "Mexican mint is a type of herb."
+    with (
+        patch("linguaalayam.api.web.llm.get_server_llm", return_value=mock_llm),
+        patch("linguaalayam.transliteration.varnam.manglish_to_malayalam", return_value=[]),
+    ):
+        r = client.get("/search?query=Mexican+mint", headers={"X-LLM-Enabled": "1"})
+    assert r.status_code == 200
+    assert "Mexican mint is a type of herb." in r.text
+    schemas = [call.args[0] for call in mock_llm.extract_structured.call_args_list]
+    assert GroundedAnswer not in schemas
 
 
 def test_search_decomposes_a_sentence_even_when_one_word_resolves_confidently(client, mock_tools):

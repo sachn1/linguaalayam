@@ -221,7 +221,20 @@ def search(
             word_entries, decomposition_trace = decompose_and_lookup(decompose_target, tools, src)
 
         if llm and worth_synthesizing:
-            used_decomposition = not (results and not word_entries)
+            if len(q.split()) == 1:
+                # No real decomposition alternative exists for one word —
+                # prefer whatever whole-phrase result exists, even a weak
+                # one, over pure ungrounded fallback.
+                used_decomposition = not results
+            else:
+                # Prefer the whole-phrase match only when it's confident for
+                # the phrase as actually typed (headword word count matches
+                # the query's, i.e. not collapsed to a narrower sub-phrase by
+                # query understanding) — regardless of what per-word
+                # decomposition separately finds.
+                used_decomposition = not (
+                    has_confident_result(results) and len(headword.split()) == len(q.split())
+                )
             strategy = (
                 WholePhraseSynthesis(results, top_k)
                 if not used_decomposition
