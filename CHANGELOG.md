@@ -1,3 +1,9 @@
+## v2.17.1 (2026-12-31)
+
+### Fix
+
+- upgrade jayasree to 1.0.1 and load handwriting data from the ml-font package (#60)
+
 ## v2.17.0 (2026-12-31)
 
 ### Feat
