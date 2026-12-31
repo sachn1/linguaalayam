@@ -1,3 +1,9 @@
+## v2.15.3 (2026-12-31)
+
+### Refactor
+
+- share Manglish resolution between the web UI and the eval harness (#56)
+
 ## v2.15.2 (2026-12-31)
 
 ### Fix
