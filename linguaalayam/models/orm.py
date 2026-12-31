@@ -3,11 +3,9 @@
 import datetime
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import DateTime, Index, Integer, MetaData, Text, UniqueConstraint, func
+from sqlalchemy import DateTime, ForeignKey, Index, Integer, MetaData, Text, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
-
-from linguaalayam.normalisation import clean_headword
 
 _NAMING_CONVENTION = {
     "ix": "ix_%(column_0_label)s",
@@ -16,11 +14,6 @@ _NAMING_CONVENTION = {
     "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
     "pk": "pk_%(table_name)s",
 }
-
-
-def _default_headword_clean(context) -> str:
-    """Derive `headword_clean` from the row's `headword` when an insert does not set it."""
-    return clean_headword(context.get_current_parameters()["headword"])
 
 
 class Base(DeclarativeBase):
@@ -47,8 +40,6 @@ class DictionaryEntry(Base):
         Python class name of the originating entry dataclass.
     headword : str
         The primary lookup term, as displayed (may carry a homograph number).
-    headword_clean : str
-        Lowercase, normalised headword without its homograph number, used for matching.
     embed_text : str
         Flattened text used to generate the embedding vector.
     data : dict
@@ -65,9 +56,6 @@ class DictionaryEntry(Base):
     source: Mapped[str] = mapped_column(Text, nullable=False, index=True)
     entry_type: Mapped[str] = mapped_column(Text, nullable=False, index=True)
     headword: Mapped[str] = mapped_column(Text, nullable=False, index=True)
-    headword_clean: Mapped[str] = mapped_column(
-        Text, nullable=False, index=True, default=_default_headword_clean
-    )
     embed_text: Mapped[str] = mapped_column(Text, nullable=False)
     data: Mapped[dict] = mapped_column(JSONB, nullable=False)
     embedding: Mapped[list[float]] = mapped_column(Vector(768), nullable=True)
@@ -90,3 +78,26 @@ class DictionaryEntry(Base):
     def __repr__(self) -> str:
         """Return a concise string representation showing id, headword, and source."""
         return f"<DictionaryEntry id={self.id} headword={self.headword!r} source={self.source!r}>"
+
+
+class HeadwordLookup(Base):
+    """Side table holding each entry's clean headword, kept apart from the wide vector rows.
+
+    ``headword_clean`` is the lowercase, normalised headword without its homograph
+    number, used for matching. It lives here because updating a column on
+    ``dictionary_entries`` rewrites every 3 KB embedding row and its HNSW index entry.
+
+    Attributes
+    ----------
+    entry_id : int
+        Primary key and foreign key to ``dictionary_entries.id``; deleted with its entry.
+    headword_clean : str
+        Lowercase, normalised headword without its homograph number.
+    """
+
+    __tablename__ = "headword_lookup"
+
+    entry_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("dictionary_entries.id", ondelete="CASCADE"), primary_key=True
+    )
+    headword_clean: Mapped[str] = mapped_column(Text, nullable=False, index=True)

@@ -7,7 +7,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
 from linguaalayam.models.entries import Embeddable
-from linguaalayam.models.orm import DictionaryEntry
+from linguaalayam.models.orm import DictionaryEntry, HeadwordLookup
 from linguaalayam.normalisation import clean_headword, normalise_malayalam, strip_homograph_suffix
 
 
@@ -38,7 +38,6 @@ def batch_insert(
             "source": entry.source,
             "entry_type": type(entry).__name__,
             "headword": entry.headword,
-            "headword_clean": clean_headword(entry.headword),
             "embed_text": entry.to_embed_text(),
             "data": asdict(entry),  # type: ignore[call-overload]
             "embedding": vector,
@@ -60,6 +59,26 @@ def batch_insert(
         new_rows = [r for r in rows if r["headword"] not in existing]
         if new_rows:
             session.execute(DictionaryEntry.__table__.insert(), new_rows)
+
+    _insert_missing_lookups(session, {r["source"] for r in rows}, {r["headword"] for r in rows})
+
+
+def _insert_missing_lookups(session: Session, sources: set[str], headwords: set[str]) -> None:
+    """Add the clean-headword row for every matching entry that does not have one yet."""
+    missing = session.execute(
+        select(DictionaryEntry.id, DictionaryEntry.headword)
+        .outerjoin(HeadwordLookup, HeadwordLookup.entry_id == DictionaryEntry.id)
+        .where(
+            HeadwordLookup.entry_id.is_(None),
+            DictionaryEntry.source.in_(sources),
+            DictionaryEntry.headword.in_(headwords),
+        )
+    ).all()
+    if missing:
+        session.execute(
+            HeadwordLookup.__table__.insert(),
+            [{"entry_id": i, "headword_clean": clean_headword(h)} for i, h in missing],
+        )
 
 
 def similarity_search(
@@ -128,7 +147,11 @@ def exact_search(
     if strip_homograph_suffix(query) != query:
         stmt = select(DictionaryEntry).where(func.lower(DictionaryEntry.headword) == query)
     else:
-        stmt = select(DictionaryEntry).where(DictionaryEntry.headword_clean == query)
+        stmt = (
+            select(DictionaryEntry)
+            .join(HeadwordLookup, HeadwordLookup.entry_id == DictionaryEntry.id)
+            .where(HeadwordLookup.headword_clean == query)
+        )
     if isinstance(source, list):
         stmt = stmt.where(DictionaryEntry.source.in_(source))
     elif source:
@@ -174,11 +197,12 @@ def levenshtein_search(
     query = clean_headword(query)
     if session.get_bind().dialect.name == "postgresql":
         max_len = func.greatest(
-            func.char_length(DictionaryEntry.headword_clean), func.char_length(query), 1
+            func.char_length(HeadwordLookup.headword_clean), func.char_length(query), 1
         )
-        score = 1.0 - func.levenshtein(DictionaryEntry.headword_clean, query) / cast(max_len, Float)
+        score = 1.0 - func.levenshtein(HeadwordLookup.headword_clean, query) / cast(max_len, Float)
         stmt = (
             select(DictionaryEntry, score.label("score"))
+            .join(HeadwordLookup, HeadwordLookup.entry_id == DictionaryEntry.id)
             .where(score > threshold)
             .order_by(score.desc())
             .limit(limit)
@@ -191,7 +215,8 @@ def levenshtein_search(
 
     stmt = (
         select(DictionaryEntry)
-        .where(DictionaryEntry.headword_clean.like(f"%{query}%"))
+        .join(HeadwordLookup, HeadwordLookup.entry_id == DictionaryEntry.id)
+        .where(HeadwordLookup.headword_clean.like(f"%{query}%"))
         .limit(limit)
     )
     if isinstance(source, list):

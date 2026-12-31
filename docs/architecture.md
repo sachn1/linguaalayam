@@ -118,7 +118,7 @@ City/region/country come from a local MaxMind GeoLite2-City lookup (`observabili
 | Module | Purpose |
 |---|---|
 | `linguaalayam/models/entries.py` | Entry types (`OlamEntry`, `DatukEntry`, `SayahnaEntry`, `EkkurupEntry`), each with `to_embed_text()` |
-| `linguaalayam/models/orm.py` | SQLAlchemy `DictionaryEntry` ORM — headword, headword_clean, embed_text, JSONB data, Vector(768) |
+| `linguaalayam/models/orm.py` | SQLAlchemy `DictionaryEntry` ORM — headword, embed_text, JSONB data, Vector(768) — and the `HeadwordLookup` side table (clean headword per entry) |
 | `linguaalayam/corpus/base.py` | `parse_definition_tsv()` — shared 3-column TSV helper used by `enml.py` and `datuk.py` |
 | `linguaalayam/corpus/` | One parser per corpus (`enml.py`, `datuk.py`, `sayahna.py`, `ekkurup.py`), each exposes `parse()` |
 | `linguaalayam/embeddings/service.py` | `EmbeddingService` — wraps sentence-transformers, exposes `batch_size` and `vector_size` |

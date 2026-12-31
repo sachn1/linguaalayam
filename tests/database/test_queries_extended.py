@@ -35,18 +35,20 @@ class TestBatchInsertPostgres:
     """batch_insert Postgres ON CONFLICT path (mock session)."""
 
     def test_uses_pg_upsert(self):
-        """Should call pg_insert and execute the conflict-do-nothing statement."""
+        """Should upsert first, then look up and insert the side-table rows."""
         mock_session = MagicMock()
         mock_session.get_bind.return_value.dialect.name = "postgresql"
 
         with patch("linguaalayam.database.queries.pg_insert") as mock_pg:
             mock_stmt = MagicMock()
             mock_pg.return_value = mock_stmt
+            mock_stmt.values.return_value = mock_stmt
             mock_stmt.on_conflict_do_nothing.return_value = mock_stmt
             batch_insert(mock_session, [_entry()], [_vec()])
 
         mock_pg.assert_called_once()
-        mock_session.execute.assert_called_once()
+        assert mock_session.execute.call_args_list[0].args[0] is mock_stmt
+        assert mock_session.execute.call_count == 3
 
 
 # ---------------------------------------------------------------------------
