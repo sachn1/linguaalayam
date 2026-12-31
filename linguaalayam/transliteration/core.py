@@ -19,8 +19,16 @@ _ml2en = _ML2EN()
 
 
 def malayalam_to_roman(text: str) -> str:
-    """Transliterate a Malayalam string to informal Roman script (ml2en)."""
-    return _ml2en.transliterate(text).lower()
+    """Transliterate a Malayalam string to informal Roman script (ml2en).
+
+    ml2en's own mapping table has a gap for certain word-final consonant
+    clusters (confirmed against real Datuk headwords, e.g. "ചിലമ്പ്" →
+    "chilamp\\x01") — it silently emits a stray control character instead of
+    raising. Stripped here so it never leaks into UI text or downstream
+    lookups; upstream fix would need to live in the ml2en package itself.
+    """
+    roman = _ml2en.transliterate(text).lower()
+    return "".join(c for c in roman if c.isprintable())
 
 
 def normalize_roman(text: str) -> str:

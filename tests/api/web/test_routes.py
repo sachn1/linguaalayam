@@ -143,7 +143,7 @@ def test_search_varnam_unavailable_falls_back_to_local_schemes(client, mock_tool
     with (
         patch("linguaalayam.transliteration.varnam.manglish_to_malayalam", return_value=[]),
         patch(
-            "linguaalayam.api.web.manglish.roman_to_malayalam_candidates",
+            "linguaalayam.rag.manglish.roman_to_malayalam_candidates",
             return_value=["ഓടുക"],
         ) as mock_local,
     ):
