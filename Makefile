@@ -1,4 +1,4 @@
-.PHONY: install install-local check lint format test ingest ingest-debug rag mcp web docker-app-stop docker-app-start docker-app-rebuild sync-jayasree
+.PHONY: install install-local check lint format test ingest ingest-debug rag mcp web docker-app-stop docker-app-start docker-app-rebuild sync-jayasree mlflow
 
 # Standard install (CPU torch — matches CI and production)
 install:
@@ -62,3 +62,8 @@ docker-app-start:
 # `make web`. Only local; cd.yml builds the real prod image in CI.
 docker-app-rebuild:
 	docker compose up -d --build app
+
+# Serves the MLflow UI for eval-retrieval/eval-embedding run comparisons
+# (runs logged under the 'retrieval_pipeline' experiment). http://localhost:5001
+mlflow:
+	poetry run mlflow ui --port 5001

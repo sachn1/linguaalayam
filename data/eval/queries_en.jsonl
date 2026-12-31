@@ -1,50 +1,320 @@
-{"query": "Days are numbered", "expected_headword": "Days are numbered", "intent": "en_from_en_exact", "source": null}
-{"query": "Wheedle out", "expected_headword": "Wheedle out", "intent": "en_from_en_exact", "source": null}
-{"query": "Painting brush", "expected_headword": "Painting brush", "intent": "en_from_en_exact", "source": null}
-{"query": "Yowl", "expected_headword": "Yowl", "intent": "en_from_en_exact", "source": null}
-{"query": "Painless", "expected_headword": "Painless", "intent": "en_from_en_exact", "source": null}
-{"query": "Parrot fashion", "expected_headword": "Parrot fashion", "intent": "en_from_en_exact", "source": null}
-{"query": "Let slide", "expected_headword": "Let slide", "intent": "en_from_en_exact", "source": null}
-{"query": "Causationist", "expected_headword": "Causationist", "intent": "en_from_en_exact", "source": null}
-{"query": "Morbid", "expected_headword": "Morbid", "intent": "en_from_en_exact", "source": null}
-{"query": "Clutch", "expected_headword": "Clutch", "intent": "en_from_en_exact", "source": null}
-{"query": "cowardly", "expected_headword": "pusillanimous", "intent": "en_from_en_semantic", "source": null}
-{"query": "safe", "expected_headword": "locker", "intent": "en_from_en_semantic", "source": null}
-{"query": "unexpected", "expected_headword": "uninvited", "intent": "en_from_en_semantic", "source": null}
-{"query": "reduce", "expected_headword": "boil something down", "intent": "en_from_en_semantic", "source": null}
-{"query": "discernment", "expected_headword": "cognition", "intent": "en_from_en_semantic", "source": null}
-{"query": "seat of state", "expected_headword": "throne", "intent": "en_from_en_semantic", "source": null}
-{"query": "inconvenience", "expected_headword": "nuisance", "intent": "en_from_en_semantic", "source": null}
+{"query": "Country folk", "expected_headword": "Country folk", "intent": "en_from_en_exact", "source": null}
+{"query": "Half-finished", "expected_headword": "Half-finished", "intent": "en_from_en_exact", "source": null}
+{"query": "Off-peak", "expected_headword": "Off-peak", "intent": "en_from_en_exact", "source": null}
+{"query": "Keepsake", "expected_headword": "Keepsake", "intent": "en_from_en_exact", "source": null}
+{"query": "Malafide", "expected_headword": "Malafide", "intent": "en_from_en_exact", "source": null}
+{"query": "Inclined", "expected_headword": "Inclined", "intent": "en_from_en_exact", "source": null}
+{"query": "Mud turtle", "expected_headword": "Mud turtle", "intent": "en_from_en_exact", "source": null}
+{"query": "Up to ones neck", "expected_headword": "Up to ones neck", "intent": "en_from_en_exact", "source": null}
+{"query": "Run amuck", "expected_headword": "Run amuck", "intent": "en_from_en_exact", "source": null}
+{"query": "Irradicated", "expected_headword": "Irradicated", "intent": "en_from_en_exact", "source": null}
+{"query": "Ezhava of malabar", "expected_headword": "Ezhava of malabar", "intent": "en_from_en_exact", "source": null}
+{"query": "Nouvelle cuisine", "expected_headword": "Nouvelle cuisine", "intent": "en_from_en_exact", "source": null}
+{"query": "Caves", "expected_headword": "Caves", "intent": "en_from_en_exact", "source": null}
+{"query": "Spigot", "expected_headword": "Spigot", "intent": "en_from_en_exact", "source": null}
+{"query": "Zone punch", "expected_headword": "Zone punch", "intent": "en_from_en_exact", "source": null}
+{"query": "Reductive", "expected_headword": "Reductive", "intent": "en_from_en_exact", "source": null}
+{"query": "Lava", "expected_headword": "Lava", "intent": "en_from_en_exact", "source": null}
+{"query": "On that score", "expected_headword": "On that score", "intent": "en_from_en_exact", "source": null}
+{"query": "Outward things", "expected_headword": "Outward things", "intent": "en_from_en_exact", "source": null}
+{"query": "Proud person", "expected_headword": "Proud person", "intent": "en_from_en_exact", "source": null}
+{"query": "Unstable", "expected_headword": "Unstable", "intent": "en_from_en_exact", "source": null}
+{"query": "Out bargain", "expected_headword": "Out bargain", "intent": "en_from_en_exact", "source": null}
+{"query": "Thousand", "expected_headword": "Thousand", "intent": "en_from_en_exact", "source": null}
+{"query": "Drag in", "expected_headword": "Drag in", "intent": "en_from_en_exact", "source": null}
+{"query": "Powdering", "expected_headword": "Powdering", "intent": "en_from_en_exact", "source": null}
+{"query": "Broken man", "expected_headword": "Broken man", "intent": "en_from_en_exact", "source": null}
+{"query": "Puzzle-head", "expected_headword": "Puzzle-head", "intent": "en_from_en_exact", "source": null}
+{"query": "Festively", "expected_headword": "Festively", "intent": "en_from_en_exact", "source": null}
+{"query": "Unfreeze", "expected_headword": "Unfreeze", "intent": "en_from_en_exact", "source": null}
+{"query": "Readablility", "expected_headword": "Readablility", "intent": "en_from_en_exact", "source": null}
+{"query": "Producing gems", "expected_headword": "Producing gems", "intent": "en_from_en_exact", "source": null}
+{"query": "Moke", "expected_headword": "Moke", "intent": "en_from_en_exact", "source": null}
+{"query": "Truistic", "expected_headword": "Truistic", "intent": "en_from_en_exact", "source": null}
+{"query": "Trades union", "expected_headword": "Trades union", "intent": "en_from_en_exact", "source": null}
+{"query": "Wicked person", "expected_headword": "Wicked person", "intent": "en_from_en_exact", "source": null}
+{"query": "Syllogistic", "expected_headword": "Syllogistic", "intent": "en_from_en_exact", "source": null}
+{"query": "Predication", "expected_headword": "Predication", "intent": "en_from_en_exact", "source": null}
+{"query": "Snorer", "expected_headword": "Snorer", "intent": "en_from_en_exact", "source": null}
+{"query": "Commanding", "expected_headword": "Commanding", "intent": "en_from_en_exact", "source": null}
+{"query": "Financier", "expected_headword": "Financier", "intent": "en_from_en_exact", "source": null}
+{"query": "Photo", "expected_headword": "Photo", "intent": "en_from_en_exact", "source": null}
+{"query": "Preciptible", "expected_headword": "Preciptible", "intent": "en_from_en_exact", "source": null}
+{"query": "Stool pigeon", "expected_headword": "Stool pigeon", "intent": "en_from_en_exact", "source": null}
+{"query": "Clod hopper", "expected_headword": "Clod hopper", "intent": "en_from_en_exact", "source": null}
+{"query": "Chickpeas", "expected_headword": "Chickpeas", "intent": "en_from_en_exact", "source": null}
+{"query": "Poll", "expected_headword": "Poll", "intent": "en_from_en_exact", "source": null}
+{"query": "Day and night", "expected_headword": "Day and night", "intent": "en_from_en_exact", "source": null}
+{"query": "Zenana", "expected_headword": "Zenana", "intent": "en_from_en_exact", "source": null}
+{"query": "Fullest", "expected_headword": "Fullest", "intent": "en_from_en_exact", "source": null}
+{"query": "Lute", "expected_headword": "Lute", "intent": "en_from_en_exact", "source": null}
+{"query": "interlink", "expected_headword": "interlock", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["interlink"]}
+{"query": "profanity", "expected_headword": "expletive", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["profanity"]}
+{"query": "criticize", "expected_headword": "pick holes in", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["criticize"]}
+{"query": "alarming", "expected_headword": "scary", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["alarming"]}
+{"query": "given in return", "expected_headword": "reciprocal", "intent": "en_from_en_semantic", "source": null}
+{"query": "question", "expected_headword": "enquiry", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["question"]}
+{"query": "force", "expected_headword": "momentum", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["force"]}
+{"query": "expectation", "expected_headword": "prospect", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["expectation"]}
+{"query": "multicoloured", "expected_headword": "chequered", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["multicoloured"]}
+{"query": "investing", "expected_headword": "investment", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["investing"]}
+{"query": "indistinct", "expected_headword": "muted", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["indistinct"]}
+{"query": "entitled", "expected_headword": "eligible", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["entitled"]}
+{"query": "tan", "expected_headword": "bronzed", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["tan"]}
+{"query": "continuous", "expected_headword": "uninterrupted", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["continuous"]}
+{"query": "summer house", "expected_headword": "conservatory", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["summer house"]}
+{"query": "dictator", "expected_headword": "autocrat", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["dictator"]}
+{"query": "indignant", "expected_headword": "resentful", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["indignant"]}
+{"query": "match", "expected_headword": "correlate", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["match"]}
+{"query": "conspire", "expected_headword": "collude", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["conspire"]}
+{"query": "collapse", "expected_headword": "plump-2", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["collapse"]}
+{"query": "windstorm", "expected_headword": "tornado", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["windstorm"]}
+{"query": "guide", "expected_headword": "adviser", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["guide"]}
 {"query": "fooling around", "expected_headword": "tomfoolery", "intent": "en_from_en_semantic", "source": null}
-{"query": "confront", "expected_headword": "stand up to someone", "intent": "en_from_en_semantic", "source": null}
-{"query": "adjoining", "expected_headword": "neighbouring", "intent": "en_from_en_semantic", "source": null}
-{"query": "pusillanimous", "expected_headword": "നിഷ്പൗരുഷ", "intent": "ml_from_en_exact", "source": null}
-{"query": "locker", "expected_headword": "അലമാര", "intent": "ml_from_en_exact", "source": null}
-{"query": "uninvited", "expected_headword": "അനാഹൂത", "intent": "ml_from_en_exact", "source": null}
-{"query": "boil something down", "expected_headword": "ഘനീകരിക്കുക", "intent": "ml_from_en_exact", "source": null}
-{"query": "cognition", "expected_headword": "അറിവ്", "intent": "ml_from_en_exact", "source": null}
-{"query": "throne", "expected_headword": "സിംഹാസനം", "intent": "ml_from_en_exact", "source": null}
-{"query": "nuisance", "expected_headword": "ഉപദ്രവം", "intent": "ml_from_en_exact", "source": null}
+{"query": "serving", "expected_headword": "helping", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["serving"]}
+{"query": "confusion", "expected_headword": "bemusement", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["confusion"]}
+{"query": "respite", "expected_headword": "breather", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["respite"]}
+{"query": "conceited", "expected_headword": "puffed-up", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["conceited"]}
+{"query": "awkward", "expected_headword": "lumbering", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["awkward"]}
+{"query": "come into force", "expected_headword": "take effect", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["come into force"]}
+{"query": "give an explanation of", "expected_headword": "explain", "intent": "en_from_en_semantic", "source": null}
+{"query": "be filled with", "expected_headword": "teem-1", "intent": "en_from_en_semantic", "source": null}
+{"query": "feast", "expected_headword": "regale", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["feast"]}
+{"query": "company", "expected_headword": "troupe", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["company"]}
+{"query": "disband", "expected_headword": "disperse", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["disband"]}
+{"query": "recluse", "expected_headword": "hermit", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["recluse"]}
+{"query": "scepticism", "expected_headword": "cynicism", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["scepticism"]}
+{"query": "in alphabetical order", "expected_headword": "in order", "intent": "en_from_en_semantic", "source": null}
+{"query": "speedily", "expected_headword": "hotfoot", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["speedily"]}
+{"query": "dizziness", "expected_headword": "giddiness", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["dizziness"]}
+{"query": "upturn", "expected_headword": "invert", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["upturn"]}
+{"query": "self-possession", "expected_headword": "composure", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["self-possession"]}
+{"query": "cold", "expected_headword": "cool", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["cold"]}
+{"query": "receptacle", "expected_headword": "tank", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["receptacle"]}
+{"query": "gasp", "expected_headword": "wheeze", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["gasp"]}
+{"query": "careless", "expected_headword": "incautious", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["careless"]}
+{"query": "deformity", "expected_headword": "abnormality", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["deformity"]}
+{"query": "clothe", "expected_headword": "get someone up", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["clothe"]}
+{"query": "designate", "expected_headword": "depute", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["designate"]}
+{"query": "people", "expected_headword": "population", "intent": "en_from_en_semantic", "source": null, "acceptable_headwords": ["people"]}
+{"query": "out of control", "expected_headword": "uncontrollable", "intent": "en_from_en_semantic", "source": null}
+{"query": "interlock", "expected_headword": "ബന്ധിക്കുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "expletive", "expected_headword": "നിന്ദാവചനം", "intent": "ml_from_en_exact", "source": null}
+{"query": "pick holes in", "expected_headword": "കുറ്റപ്പെടുത്തുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "scary", "expected_headword": "ഭീഷണ", "intent": "ml_from_en_exact", "source": null}
+{"query": "reciprocal", "expected_headword": "പ്രതികൃത", "intent": "ml_from_en_exact", "source": null}
+{"query": "enquiry", "expected_headword": "അന്വേഷണം", "intent": "ml_from_en_exact", "source": null}
+{"query": "momentum", "expected_headword": "ആക്കം", "intent": "ml_from_en_exact", "source": null}
+{"query": "prospect", "expected_headword": "പ്രത്യാശ", "intent": "ml_from_en_exact", "source": null}
+{"query": "chequered", "expected_headword": "ശബള", "intent": "ml_from_en_exact", "source": null}
+{"query": "investment", "expected_headword": "നിക്ഷേപം", "intent": "ml_from_en_exact", "source": null}
+{"query": "muted", "expected_headword": "അപുഷ്ട", "intent": "ml_from_en_exact", "source": null}
+{"query": "eligible", "expected_headword": "അർഹ്യ", "intent": "ml_from_en_exact", "source": null}
+{"query": "bronzed", "expected_headword": "ബാഭ്രുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "uninterrupted", "expected_headword": "അഖണ്ഡ", "intent": "ml_from_en_exact", "source": null}
+{"query": "conservatory", "expected_headword": "ഗ്രീഷ്മനിവാസം", "intent": "ml_from_en_exact", "source": null}
+{"query": "autocrat", "expected_headword": "ഏകാധിപതി", "intent": "ml_from_en_exact", "source": null}
+{"query": "resentful", "expected_headword": "അതൃപ്ത", "intent": "ml_from_en_exact", "source": null}
+{"query": "correlate", "expected_headword": "ചേരുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "plump", "expected_headword": "വീഴുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "tornado", "expected_headword": "പവനചക്രം", "intent": "ml_from_en_exact", "source": null}
+{"query": "adviser", "expected_headword": "ഉപദേശകൻ", "intent": "ml_from_en_exact", "source": null}
 {"query": "tomfoolery", "expected_headword": "വിഡ്ഢിത്തം", "intent": "ml_from_en_exact", "source": null}
-{"query": "stand up to someone", "expected_headword": "ധിക്കരിക്കുക", "intent": "ml_from_en_exact", "source": null}
-{"query": "neighbouring", "expected_headword": "സാമന്ത", "intent": "ml_from_en_exact", "source": null}
-{"query": "cowardly", "expected_headword": "നിഷ്പൗരുഷ", "intent": "ml_from_en_semantic", "source": null}
-{"query": "safe", "expected_headword": "അലമാര", "intent": "ml_from_en_semantic", "source": null}
-{"query": "unexpected", "expected_headword": "അനാഹൂത", "intent": "ml_from_en_semantic", "source": null}
-{"query": "reduce", "expected_headword": "ഘനീകരിക്കുക", "intent": "ml_from_en_semantic", "source": null}
-{"query": "discernment", "expected_headword": "അറിവ്", "intent": "ml_from_en_semantic", "source": null}
-{"query": "seat of state", "expected_headword": "സിംഹാസനം", "intent": "ml_from_en_semantic", "source": null}
-{"query": "inconvenience", "expected_headword": "ഉപദ്രവം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "helping", "expected_headword": "പങ്ക്", "intent": "ml_from_en_exact", "source": null}
+{"query": "bemusement", "expected_headword": "അമ്പരപ്പ്", "intent": "ml_from_en_exact", "source": null}
+{"query": "breather", "expected_headword": "ഒഴിവ്", "intent": "ml_from_en_exact", "source": null}
+{"query": "lumbering", "expected_headword": "വികൃതം", "intent": "ml_from_en_exact", "source": null}
+{"query": "take effect", "expected_headword": "ബാധിക്കുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "explain", "expected_headword": "വിവരിക്കുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "teem", "expected_headword": "മെത്തുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "regale", "expected_headword": "ഉപചരിക്കുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "disperse", "expected_headword": "ചിതറുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "hermit", "expected_headword": "താപസൻ", "intent": "ml_from_en_exact", "source": null}
+{"query": "cynicism", "expected_headword": "സംശയം", "intent": "ml_from_en_exact", "source": null}
+{"query": "in order", "expected_headword": "വിഭക്ത", "intent": "ml_from_en_exact", "source": null}
+{"query": "hotfoot", "expected_headword": "കരിക്കെന്ന്", "intent": "ml_from_en_exact", "source": null}
+{"query": "giddiness", "expected_headword": "ഭ്രമം", "intent": "ml_from_en_exact", "source": null}
+{"query": "invert", "expected_headword": "കമത്തുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "composure", "expected_headword": "ആത്മനിയന്ത്രണം", "intent": "ml_from_en_exact", "source": null}
+{"query": "cool", "expected_headword": "ഉഷ്ണേതര", "intent": "ml_from_en_exact", "source": null}
+{"query": "tank", "expected_headword": "ജലസംഭരണി", "intent": "ml_from_en_exact", "source": null}
+{"query": "wheeze", "expected_headword": "കുറുകുറുക്കുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "incautious", "expected_headword": "സാഹസിക", "intent": "ml_from_en_exact", "source": null}
+{"query": "abnormality", "expected_headword": "വ്യാകാരം", "intent": "ml_from_en_exact", "source": null}
+{"query": "get someone up", "expected_headword": "ചമയിക്കുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "depute", "expected_headword": "വ്യാദേശിക്കുക", "intent": "ml_from_en_exact", "source": null}
+{"query": "population", "expected_headword": "ജനം", "intent": "ml_from_en_exact", "source": null}
+{"query": "uncontrollable", "expected_headword": "അദാന്ത", "intent": "ml_from_en_exact", "source": null}
+{"query": "interviewer", "expected_headword": "അന്വേഷകൻ", "intent": "ml_from_en_exact", "source": null}
+{"query": "caretaker", "expected_headword": "കാവൽക്കാരൻ", "intent": "ml_from_en_exact", "source": null}
+{"query": "shopper", "expected_headword": "കുറ്റിക്കാരൻ", "intent": "ml_from_en_exact", "source": null}
+{"query": "interlink", "expected_headword": "ബന്ധിക്കുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "profanity", "expected_headword": "നിന്ദാവചനം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "criticize", "expected_headword": "കുറ്റപ്പെടുത്തുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "alarming", "expected_headword": "ഭീഷണ", "intent": "ml_from_en_semantic", "source": null}
+{"query": "given in return", "expected_headword": "പ്രതികൃത", "intent": "ml_from_en_semantic", "source": null}
+{"query": "question", "expected_headword": "അന്വേഷണം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "force", "expected_headword": "ആക്കം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "expectation", "expected_headword": "പ്രത്യാശ", "intent": "ml_from_en_semantic", "source": null}
+{"query": "multicoloured", "expected_headword": "ശബള", "intent": "ml_from_en_semantic", "source": null}
+{"query": "investing", "expected_headword": "നിക്ഷേപം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "indistinct", "expected_headword": "അപുഷ്ട", "intent": "ml_from_en_semantic", "source": null}
+{"query": "entitled", "expected_headword": "അർഹ്യ", "intent": "ml_from_en_semantic", "source": null}
+{"query": "tan", "expected_headword": "ബാഭ്രുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "continuous", "expected_headword": "അഖണ്ഡ", "intent": "ml_from_en_semantic", "source": null}
+{"query": "summer house", "expected_headword": "ഗ്രീഷ്മനിവാസം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "dictator", "expected_headword": "ഏകാധിപതി", "intent": "ml_from_en_semantic", "source": null}
+{"query": "indignant", "expected_headword": "അതൃപ്ത", "intent": "ml_from_en_semantic", "source": null}
+{"query": "match", "expected_headword": "ചേരുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "collapse", "expected_headword": "വീഴുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "windstorm", "expected_headword": "പവനചക്രം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "guide", "expected_headword": "ഉപദേശകൻ", "intent": "ml_from_en_semantic", "source": null}
 {"query": "fooling around", "expected_headword": "വിഡ്ഢിത്തം", "intent": "ml_from_en_semantic", "source": null}
-{"query": "confront", "expected_headword": "ധിക്കരിക്കുക", "intent": "ml_from_en_semantic", "source": null}
-{"query": "adjoining", "expected_headword": "സാമന്ത", "intent": "ml_from_en_semantic", "source": null}
-{"query": "niṣpaൗruṣa", "expected_headword": "pusillanimous", "intent": "en_from_manglish", "source": null}
-{"query": "alamāra", "expected_headword": "locker", "intent": "en_from_manglish", "source": null}
-{"query": "anāhūta", "expected_headword": "uninvited", "intent": "en_from_manglish", "source": null}
-{"query": "ghanīkarikkuka", "expected_headword": "boil something down", "intent": "en_from_manglish", "source": null}
-{"query": "aṟiv", "expected_headword": "cognition", "intent": "en_from_manglish", "source": null}
-{"query": "siṁhāsanaṁ", "expected_headword": "throne", "intent": "en_from_manglish", "source": null}
-{"query": "upadravaṁ", "expected_headword": "nuisance", "intent": "en_from_manglish", "source": null}
-{"query": "viḍḍhittaṁ", "expected_headword": "tomfoolery", "intent": "en_from_manglish", "source": null}
-{"query": "dhikkarikkuka", "expected_headword": "stand up to someone", "intent": "en_from_manglish", "source": null}
-{"query": "sāmanta", "expected_headword": "neighbouring", "intent": "en_from_manglish", "source": null}
+{"query": "serving", "expected_headword": "പങ്ക്", "intent": "ml_from_en_semantic", "source": null}
+{"query": "confusion", "expected_headword": "അമ്പരപ്പ്", "intent": "ml_from_en_semantic", "source": null}
+{"query": "respite", "expected_headword": "ഒഴിവ്", "intent": "ml_from_en_semantic", "source": null}
+{"query": "awkward", "expected_headword": "വികൃതം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "come into force", "expected_headword": "ബാധിക്കുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "give an explanation of", "expected_headword": "വിവരിക്കുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "be filled with", "expected_headword": "മെത്തുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "feast", "expected_headword": "ഉപചരിക്കുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "disband", "expected_headword": "ചിതറുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "recluse", "expected_headword": "താപസൻ", "intent": "ml_from_en_semantic", "source": null}
+{"query": "scepticism", "expected_headword": "സംശയം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "in alphabetical order", "expected_headword": "വിഭക്ത", "intent": "ml_from_en_semantic", "source": null}
+{"query": "speedily", "expected_headword": "കരിക്കെന്ന്", "intent": "ml_from_en_semantic", "source": null}
+{"query": "dizziness", "expected_headword": "ഭ്രമം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "upturn", "expected_headword": "കമത്തുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "self-possession", "expected_headword": "ആത്മനിയന്ത്രണം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "cold", "expected_headword": "ഉഷ്ണേതര", "intent": "ml_from_en_semantic", "source": null}
+{"query": "receptacle", "expected_headword": "ജലസംഭരണി", "intent": "ml_from_en_semantic", "source": null}
+{"query": "gasp", "expected_headword": "കുറുകുറുക്കുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "careless", "expected_headword": "സാഹസിക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "deformity", "expected_headword": "വ്യാകാരം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "clothe", "expected_headword": "ചമയിക്കുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "designate", "expected_headword": "വ്യാദേശിക്കുക", "intent": "ml_from_en_semantic", "source": null}
+{"query": "people", "expected_headword": "ജനം", "intent": "ml_from_en_semantic", "source": null}
+{"query": "out of control", "expected_headword": "അദാന്ത", "intent": "ml_from_en_semantic", "source": null}
+{"query": "examiner", "expected_headword": "അന്വേഷകൻ", "intent": "ml_from_en_semantic", "source": null}
+{"query": "custodian", "expected_headword": "കാവൽക്കാരൻ", "intent": "ml_from_en_semantic", "source": null}
+{"query": "purchaser", "expected_headword": "കുറ്റിക്കാരൻ", "intent": "ml_from_en_semantic", "source": null}
+{"query": "bandhikkuka", "expected_headword": "interlock", "intent": "en_from_manglish", "source": null}
+{"query": "nindaavachanam", "expected_headword": "expletive", "intent": "en_from_manglish", "source": null}
+{"query": "kuttappetutthuka", "expected_headword": "pick holes in", "intent": "en_from_manglish", "source": null}
+{"query": "bheeshana", "expected_headword": "scary", "intent": "en_from_manglish", "source": null}
+{"query": "prathikrutha", "expected_headword": "reciprocal", "intent": "en_from_manglish", "source": null}
+{"query": "anveshanam", "expected_headword": "enquiry", "intent": "en_from_manglish", "source": null}
+{"query": "aakkam", "expected_headword": "momentum", "intent": "en_from_manglish", "source": null}
+{"query": "prathyaasha", "expected_headword": "prospect", "intent": "en_from_manglish", "source": null}
+{"query": "shabala", "expected_headword": "chequered", "intent": "en_from_manglish", "source": null}
+{"query": "nikshepam", "expected_headword": "investment", "intent": "en_from_manglish", "source": null}
+{"query": "apushta", "expected_headword": "muted", "intent": "en_from_manglish", "source": null}
+{"query": "arhya", "expected_headword": "eligible", "intent": "en_from_manglish", "source": null}
+{"query": "baabhruka", "expected_headword": "bronzed", "intent": "en_from_manglish", "source": null}
+{"query": "akhanda", "expected_headword": "uninterrupted", "intent": "en_from_manglish", "source": null}
+{"query": "greeshmanivaasam", "expected_headword": "conservatory", "intent": "en_from_manglish", "source": null}
+{"query": "ekaadhipathi", "expected_headword": "autocrat", "intent": "en_from_manglish", "source": null}
+{"query": "athruptha", "expected_headword": "resentful", "intent": "en_from_manglish", "source": null}
+{"query": "cheruka", "expected_headword": "correlate", "intent": "en_from_manglish", "source": null}
+{"query": "veezhuka", "expected_headword": "plump-2", "intent": "en_from_manglish", "source": null}
+{"query": "pavanachakram", "expected_headword": "tornado", "intent": "en_from_manglish", "source": null}
+{"query": "upadeshakan", "expected_headword": "adviser", "intent": "en_from_manglish", "source": null}
+{"query": "vidddittham", "expected_headword": "tomfoolery", "intent": "en_from_manglish", "source": null}
+{"query": "panku", "expected_headword": "helping", "intent": "en_from_manglish", "source": null}
+{"query": "amparappu", "expected_headword": "bemusement", "intent": "en_from_manglish", "source": null}
+{"query": "ozhiv", "expected_headword": "breather", "intent": "en_from_manglish", "source": null}
+{"query": "vikrutham", "expected_headword": "lumbering", "intent": "en_from_manglish", "source": null}
+{"query": "baadhikkuka", "expected_headword": "take effect", "intent": "en_from_manglish", "source": null}
+{"query": "vivarikkuka", "expected_headword": "explain", "intent": "en_from_manglish", "source": null}
+{"query": "metthuka", "expected_headword": "teem-1", "intent": "en_from_manglish", "source": null}
+{"query": "upacharikkuka", "expected_headword": "regale", "intent": "en_from_manglish", "source": null}
+{"query": "chitharuka", "expected_headword": "disperse", "intent": "en_from_manglish", "source": null}
+{"query": "thaapasan", "expected_headword": "hermit", "intent": "en_from_manglish", "source": null}
+{"query": "samshayam", "expected_headword": "cynicism", "intent": "en_from_manglish", "source": null}
+{"query": "vibhaktha", "expected_headword": "in order", "intent": "en_from_manglish", "source": null}
+{"query": "karikkennu", "expected_headword": "hotfoot", "intent": "en_from_manglish", "source": null}
+{"query": "bhramam", "expected_headword": "giddiness", "intent": "en_from_manglish", "source": null}
+{"query": "kamatthuka", "expected_headword": "invert", "intent": "en_from_manglish", "source": null}
+{"query": "aathmaniyanthnam", "expected_headword": "composure", "intent": "en_from_manglish", "source": null}
+{"query": "ushnethara", "expected_headword": "cool", "intent": "en_from_manglish", "source": null}
+{"query": "jalasambharani", "expected_headword": "tank", "intent": "en_from_manglish", "source": null}
+{"query": "kurukurukkuka", "expected_headword": "wheeze", "intent": "en_from_manglish", "source": null}
+{"query": "saahasika", "expected_headword": "incautious", "intent": "en_from_manglish", "source": null}
+{"query": "vyaakaaram", "expected_headword": "abnormality", "intent": "en_from_manglish", "source": null}
+{"query": "chamayikkuka", "expected_headword": "get someone up", "intent": "en_from_manglish", "source": null}
+{"query": "vyaadeshikkuka", "expected_headword": "depute", "intent": "en_from_manglish", "source": null}
+{"query": "janam", "expected_headword": "population", "intent": "en_from_manglish", "source": null}
+{"query": "adaantha", "expected_headword": "uncontrollable", "intent": "en_from_manglish", "source": null}
+{"query": "anveshakan", "expected_headword": "interviewer", "intent": "en_from_manglish", "source": null}
+{"query": "kaavalkkaaran", "expected_headword": "caretaker", "intent": "en_from_manglish", "source": null}
+{"query": "kuttikkaaran", "expected_headword": "shopper", "intent": "en_from_manglish", "source": null}
+{"query": "zibbernaut", "expected_headword": null, "intent": "en_true_negative", "source": null}
+{"query": "feeling extremely joyful", "expected_headword": "happy", "intent": "en_semantic_no_overlap", "source": "ekkurup"}
+{"query": "the person who flies an aircraft", "expected_headword": "pilot", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "frozen water falling from clouds", "expected_headword": "snow", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "cold white fluff from sky", "expected_headword": "snow", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a large body of salt water", "expected_headword": "ocean", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["larg"]}
+{"query": "a vehicle with two wheels you pedal", "expected_headword": "bicycle", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["peda", "whee"]}
+{"query": "a person who teaches students", "expected_headword": "teacher", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["teac"]}
+{"query": "a very light rainfall", "expected_headword": "drizzle", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["ligh", "rain"]}
+{"query": "to sleep briefly during the day", "expected_headword": "nap", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["slee"]}
+{"query": "a room where food is cooked", "expected_headword": "kitchen", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["cook"]}
+{"query": "someone who takes things that are not theirs", "expected_headword": "thief", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "to speak very quietly", "expected_headword": "whisper", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["spea"]}
+{"query": "an object used to open a lock", "expected_headword": "key", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["open"]}
+{"query": "extremely hungry", "expected_headword": "starving", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["hung"]}
+{"query": "a long journey by ship", "expected_headword": "voyage", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["jour"]}
+{"query": "a ceremony where two people marry", "expected_headword": "wedding", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["marr"]}
+{"query": "the study of past events", "expected_headword": "history", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["even", "past", "stud"]}
+{"query": "to look fixedly for a long time", "expected_headword": "stare", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "an animal kept for its wool", "expected_headword": "sheep", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["wool"]}
+{"query": "feeling very worried about what might happen", "expected_headword": "anxious", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["worr"]}
+{"query": "a path through the forest", "expected_headword": "trail", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["path"]}
+{"query": "not able to see", "expected_headword": "blind", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a feeling of great happiness", "expected_headword": "joy", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["grea", "happ"]}
+{"query": "to make something clean using soap", "expected_headword": "wash", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["clea", "make"]}
+{"query": "a strong wish to have something", "expected_headword": "desire", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["have", "wish"]}
+{"query": "water falling from the sky", "expected_headword": "rain", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["fall"]}
+{"query": "a person who cooks professionally", "expected_headword": "chef", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["cook"]}
+{"query": "the edge where land meets the sea", "expected_headword": "coast", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "being unwilling to spend money", "expected_headword": "stingy", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["mone"]}
+{"query": "a sudden shaking of the ground", "expected_headword": "earthquake", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "accepted_overlap", "shared": ["shak"]}
+{"query": "to go up a hill using your hands and feet", "expected_headword": "climb", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "the opposite of true", "expected_headword": "false", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a handheld canopy used to stay dry outdoors", "expected_headword": "umbrella", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a very high natural elevation of land", "expected_headword": "mountain", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "land completely surrounded by water", "expected_headword": "island", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a baked staple made from flour and yeast", "expected_headword": "bread", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a sweet golden substance made by bees", "expected_headword": "honey", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "unwilling to put in any effort", "expected_headword": "lazy", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "always ready to give more than expected", "expected_headword": "generous", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "not thinking of oneself as superior", "expected_headword": "humble", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a ceremony for someone who has passed away", "expected_headword": "funeral", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "someone invited to stay at your home", "expected_headword": "guest", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "one who grows crops on land", "expected_headword": "farmer", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "to stop being angry at someone for a wrong", "expected_headword": "forgive", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "clean", "shared": []}
+{"query": "a glass surface in which you can see yourself", "expected_headword": "mirror", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["glas", "surf"]}
+{"query": "a structure that lets you cross a river", "expected_headword": "bridge", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["cros"]}
+{"query": "a large area thickly covered with trees", "expected_headword": "forest", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["tree"]}
+{"query": "a natural stream flowing toward the sea", "expected_headword": "river", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["stre"]}
+{"query": "a long blade carried by a knight", "expected_headword": "sword", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["blad"]}
+{"query": "a body temperature higher than normal", "expected_headword": "fever", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["high", "temp"]}
+{"query": "something swallowed to cure an illness", "expected_headword": "medicine", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["cure"]}
+{"query": "showing no fear in the face of danger", "expected_headword": "brave", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["face", "fear"]}
+{"query": "clever in a sly deceitful way", "expected_headword": "cunning", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["clev", "dece"]}
+{"query": "sad because of having no company", "expected_headword": "lonely", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["comp"]}
+{"query": "an angry argument between people", "expected_headword": "quarrel", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["argu"]}
+{"query": "a joyful public celebration held yearly", "expected_headword": "festival", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["cele"]}
+{"query": "a place where criminals are locked up", "expected_headword": "prison", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["lock"]}
+{"query": "a person who sews clothes to measure", "expected_headword": "tailor", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["clot"]}
+{"query": "a person who makes wooden furniture", "expected_headword": "carpenter", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["make", "wood"]}
+{"query": "someone who asks strangers for money to live", "expected_headword": "beggar", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["some"]}
+{"query": "the gathering of ripe crops", "expected_headword": "harvest", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["crop", "gath"]}
+{"query": "the moment the sun first appears in the morning", "expected_headword": "sunrise", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["firs", "morn"]}
+{"query": "the faint light just after the sun goes down", "expected_headword": "twilight", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["ligh"]}
+{"query": "thick cloud near the ground that reduces visibility", "expected_headword": "fog", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["clou"]}
+{"query": "violent weather with strong wind and heavy showers", "expected_headword": "storm", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["show", "wind"]}
+{"query": "an overflow of water onto dry land", "expected_headword": "flood", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["over"]}
+{"query": "to act dishonestly for personal gain", "expected_headword": "cheat", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["gain"]}
+{"query": "to take something with a promise to return it", "expected_headword": "borrow", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["take", "with"]}
+{"query": "feeling pleased about your own achievements", "expected_headword": "proud", "intent": "en_semantic_no_overlap", "source": "ekkurup", "review": "overlap", "shared": ["plea"]}

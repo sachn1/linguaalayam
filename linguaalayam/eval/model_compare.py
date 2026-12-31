@@ -33,6 +33,8 @@ from omegaconf import DictConfig
 from sentence_transformers import SentenceTransformer
 
 from linguaalayam.eval.dataset import EvalQuery, load_dataset
+from linguaalayam.eval.runner import _expected_headwords
+from linguaalayam.normalisation import strip_homograph_suffix
 
 _EXPERIMENT = "embedding_model_comparison"
 
@@ -107,6 +109,11 @@ def _score_queries(
     for q in queries:
         if semantic_intents is not None and q.intent not in semantic_intents:
             continue
+        if q.expected_headword is None:
+            # True-negative queries have no ranking to measure — this eval
+            # compares candidate models' nearest-neighbour ranking quality
+            # for answerable queries, not abstention behaviour.
+            continue
         if q.source and q.source in source_masks:
             mask = source_masks[q.source]
             mat = corpus_matrix[mask]
@@ -151,9 +158,9 @@ def _score_queries(
         latency = (time.perf_counter() - tq) * 1000
         total_latency += latency
 
-        retrieved = [ents[i]["headword"].lower() for i in top_idx]
-        expected = q.expected_headword.lower()
-        rank = next((r for r, hw in enumerate(retrieved, 1) if hw == expected), None)
+        retrieved = [strip_homograph_suffix(ents[i]["headword"].lower()) for i in top_idx]
+        acceptable = {strip_homograph_suffix(h.lower()) for h in _expected_headwords(q)}
+        rank = next((r for r, hw in enumerate(retrieved, 1) if hw in acceptable), None)
 
         hit_1 = int(rank == 1)
         hit_k = int(rank is not None)

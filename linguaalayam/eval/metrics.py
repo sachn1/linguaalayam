@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import numpy as np
+
 
 @dataclass
 class QueryResult:
@@ -13,8 +15,9 @@ class QueryResult:
     ----------
     query : str
         The original natural-language query.
-    expected_headword : str
-        The correct dictionary headword for this query.
+    expected_headword : str or None
+        The correct dictionary headword for this query, or ``None`` for a
+        true-negative query (no correct answer exists in any corpus).
     intent : str
         Query intent label (e.g. ``"define"``, ``"translate"``).
     source : str or None
@@ -24,20 +27,25 @@ class QueryResult:
     retrieved_headwords : list[str]
         Ordered list of headwords in the top-k result set.
     hit_at_1 : bool
-        ``True`` if the expected headword is the top-ranked result.
+        ``True`` if the expected headword is the top-ranked result. For a
+        true-negative query, ``True`` if nothing in the top-k is confident
+        (correctly declining to answer).
     hit_at_k : bool
-        ``True`` if the expected headword appears anywhere in the top-k results.
+        ``True`` if the expected headword appears anywhere in the top-k
+        results. For a true-negative query, same value as ``hit_at_1``.
     reciprocal_rank : float
-        ``1 / rank`` if found, ``0.0`` otherwise; used to compute MRR.
+        ``1 / rank`` if found, ``0.0`` otherwise; used to compute MRR. For a
+        true-negative query, ``1.0`` if correctly declined, else ``0.0``.
     tool_attribution : str or None
         Which retrieval tool first surfaced the correct result
-        (``"exact"``, ``"fuzzy"``, or ``"semantic"``), or ``None`` on a miss.
+        (``"exact"``, ``"fuzzy"``, or ``"semantic"``), or ``None`` on a miss
+        (always ``None`` for a true-negative query).
     latency_ms : float
         End-to-end retrieval latency in milliseconds.
     """
 
     query: str
-    expected_headword: str
+    expected_headword: str | None
     intent: str
     source: str | None
     extracted_headword: str
@@ -149,4 +157,58 @@ def intent_breakdown(results: list[QueryResult]) -> dict[str, dict]:
             "mrr": round(mrr(group), 3),
         }
         for intent, group in sorted(by_intent.items())
+    }
+
+
+def bootstrap_ci(
+    values: list[float],
+    n_resamples: int = 2000,
+    confidence: float = 0.95,
+    seed: int = 0,
+) -> tuple[float, float]:
+    """Return a percentile-bootstrap confidence interval for the mean of per-query values.
+
+    Parameters
+    ----------
+    values : list[float]
+        Per-query scores (0/1 hits or reciprocal ranks).
+    n_resamples : int, optional
+        Number of bootstrap resamples, by default 2000.
+    confidence : float, optional
+        Interval coverage in ``(0, 1)``, by default 0.95.
+    seed : int, optional
+        RNG seed so repeated runs report the same interval, by default 0.
+
+    Returns
+    -------
+    tuple[float, float]
+        ``(lower, upper)`` bounds; ``(0.0, 0.0)`` for an empty list.
+    """
+    if not values:
+        return 0.0, 0.0
+    rng = np.random.default_rng(seed)
+    arr = np.asarray(values, dtype=float)
+    means = rng.choice(arr, size=(n_resamples, len(arr)), replace=True).mean(axis=1)
+    tail = (1.0 - confidence) / 2 * 100
+    lo, hi = np.percentile(means, [tail, 100 - tail])
+    return float(lo), float(hi)
+
+
+def metric_intervals(results: list[QueryResult]) -> dict[str, tuple[float, float]]:
+    """Compute 95% bootstrap confidence intervals for hit@1, hit@k, and MRR.
+
+    Parameters
+    ----------
+    results : list[QueryResult]
+        Evaluation results to aggregate.
+
+    Returns
+    -------
+    dict[str, tuple[float, float]]
+        ``(lower, upper)`` bounds keyed by ``"hit@1"``, ``"hit@k"``, and ``"mrr"``.
+    """
+    return {
+        "hit@1": bootstrap_ci([float(r.hit_at_1) for r in results]),
+        "hit@k": bootstrap_ci([float(r.hit_at_k) for r in results]),
+        "mrr": bootstrap_ci([r.reciprocal_rank for r in results]),
     }

@@ -13,18 +13,42 @@ from omegaconf import DictConfig
 
 from linguaalayam.eval.dataset import EvalQuery, load_dataset
 from linguaalayam.eval.metrics import QueryResult
+from linguaalayam.normalisation import strip_homograph_suffix
+from linguaalayam.rag.manglish import resolve_manglish_candidates
 from linguaalayam.rag.query_understanding import understand_query
 from linguaalayam.rag.tools import DictionaryTools, merge_candidates
 
 SemanticFn = Callable[[str, str | None, int], list[dict]]
 
+# Mirrors api/web/confidence.py's MIN_CONFIDENT_SCORE — same bar for "is this
+# result actually worth showing," reused here to score true-negative queries
+# (a correct retrieval for one of these is confidently finding nothing).
+_MIN_CONFIDENT_SCORE = 0.80
 
-def _find_rank(expected: str, candidates: list[dict]) -> int | None:
-    """Return 1-based rank of expected headword in candidates, or None."""
+
+def _expected_headwords(q: EvalQuery) -> list[str]:
+    """Return every headword that counts as a correct answer for `q`."""
+    return [q.expected_headword, *(q.acceptable_headwords or [])]
+
+
+def _find_rank(acceptable: set[str], candidates: list[dict]) -> int | None:
+    """Return the best (lowest) 1-based rank of any acceptable headword, or None.
+
+    Headwords are compared without their homograph number, so ``acceptable`` holds
+    base forms and a candidate ``പുഴ2`` counts as ``പുഴ``.
+    """
     for i, c in enumerate(candidates, 1):
-        if c["headword"].lower() == expected.lower():
+        if strip_homograph_suffix(c["headword"].lower()) in acceptable:
             return i
     return None
+
+
+def _has_confident_result(candidates: list[dict]) -> bool:
+    """Return whether any candidate would actually be shown as a confident match."""
+    return any(
+        c["match_type"] in ("exact", "lemma") or c["score"] >= _MIN_CONFIDENT_SCORE
+        for c in candidates
+    )
 
 
 def _eval_query(
@@ -60,15 +84,49 @@ def _eval_query(
     else:
         semantic = tools.semantic_lookup(q.query, top_k=top_k, source=q.source)
 
-    merged = merge_candidates([exact, fuzzy, semantic])
+    # Manglish/Varnam resolution is production behaviour (the web layer's
+    # resolve_manglish calls the same core function) — a no-op for non-Latin
+    # queries, not a web-only concern to leave untested here. Ranked ahead of
+    # fuzzy/semantic: every manglish candidate is already validated via
+    # exact/lemma lookup (see resolve_manglish_candidates), so it's exact-tier
+    # confidence — semantic_lookup on a bare Latin string returns nearest-
+    # neighbour noise with no real relevance, and must not crowd it out of
+    # top_k before scoring ever sees it.
+    manglish = [
+        entry
+        for _, entries in resolve_manglish_candidates(headword, tools, q.source).candidates
+        for entry in entries
+    ]
+
+    merged = merge_candidates([exact, manglish, fuzzy, semantic])
     top = merged[:top_k]
 
     latency_ms = (time.perf_counter() - t0) * 1000
-    rank = _find_rank(q.expected_headword, top)
+
+    if q.expected_headword is None:
+        correctly_declined = not _has_confident_result(top)
+        return QueryResult(
+            query=q.query,
+            expected_headword=None,
+            intent=q.intent,
+            source=q.source,
+            extracted_headword=headword,
+            retrieved_headwords=[c["headword"] for c in top],
+            hit_at_1=correctly_declined,
+            hit_at_k=correctly_declined,
+            reciprocal_rank=1.0 if correctly_declined else 0.0,
+            tool_attribution=None,
+            latency_ms=latency_ms,
+        )
+
+    acceptable = {strip_homograph_suffix(h.lower()) for h in _expected_headwords(q)}
+    rank = _find_rank(acceptable, top)
 
     tool_attribution = None
     if rank is not None:
-        matched = next(c for c in top if c["headword"].lower() == q.expected_headword.lower())
+        matched = next(
+            c for c in top if strip_homograph_suffix(c["headword"].lower()) in acceptable
+        )
         tool_attribution = matched["match_type"]
 
     return QueryResult(

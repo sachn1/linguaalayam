@@ -42,7 +42,13 @@ from linguaalayam.database import build_engine, build_session_factory
 from linguaalayam.embeddings import EmbeddingService
 from linguaalayam.env import load_env
 from linguaalayam.eval.dataset import load_dataset
-from linguaalayam.eval.metrics import QueryResult, intent_breakdown, mrr, tool_breakdown
+from linguaalayam.eval.metrics import (
+    QueryResult,
+    intent_breakdown,
+    metric_intervals,
+    mrr,
+    tool_breakdown,
+)
 from linguaalayam.eval.runner import SemanticFn, run_eval
 from linguaalayam.rag.tools import DictionaryTools
 
@@ -135,6 +141,11 @@ def _make_semantic_fn(
 # ---------------------------------------------------------------------------
 
 
+def _fmt_ci(interval: tuple[float, float]) -> str:
+    """Format a confidence interval for the summary printout."""
+    return f"95% CI [{interval[0]:.3f}, {interval[1]:.3f}]"
+
+
 def _print_summary(
     results: list[QueryResult],
     cfg: DictConfig,
@@ -163,9 +174,10 @@ def _print_summary(
     print("=" * 65)
     print(f"Queries : {n}    Top-k : {top_k}")
     print()
-    print(f"Hit@1   : {hits_1 / n:.3f}  ({hits_1}/{n})")
-    print(f"Hit@{top_k}   : {hits_k / n:.3f}  ({hits_k}/{n})")
-    print(f"MRR     : {mrr_val:.3f}")
+    ci = metric_intervals(results)
+    print(f"Hit@1   : {hits_1 / n:.3f}  ({hits_1}/{n})  {_fmt_ci(ci['hit@1'])}")
+    print(f"Hit@{top_k}   : {hits_k / n:.3f}  ({hits_k}/{n})  {_fmt_ci(ci['hit@k'])}")
+    print(f"MRR     : {mrr_val:.3f}  {_fmt_ci(ci['mrr'])}")
     print(f"Latency : {avg_ms:.1f} ms avg")
     print()
 
