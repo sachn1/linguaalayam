@@ -160,10 +160,10 @@ def levenshtein_search(
         Maximum number of results to return, by default 10
     """
     if session.get_bind().dialect.name == "postgresql":
-        max_len = func.greatest(
-            func.char_length(DictionaryEntry.headword), func.char_length(query), 1
-        )
-        score = 1.0 - func.levenshtein(DictionaryEntry.headword, query) / cast(max_len, Float)
+        headword_lower = func.lower(DictionaryEntry.headword)
+        query_lower = query.lower()
+        max_len = func.greatest(func.char_length(headword_lower), func.char_length(query_lower), 1)
+        score = 1.0 - func.levenshtein(headword_lower, query_lower) / cast(max_len, Float)
         stmt = (
             select(DictionaryEntry, score.label("score"))
             .where(score > threshold)
