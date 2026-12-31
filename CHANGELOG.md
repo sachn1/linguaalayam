@@ -1,3 +1,9 @@
+## v2.15.4 (2026-12-31)
+
+### Fix
+
+- prefer a confident whole-phrase match over per-word decomposition (#57)
+
 ## v2.15.3 (2026-12-31)
 
 ### Refactor
