@@ -7,6 +7,8 @@ from sqlalchemy import DateTime, Index, Integer, MetaData, Text, UniqueConstrain
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
+from linguaalayam.normalisation import clean_headword
+
 _NAMING_CONVENTION = {
     "ix": "ix_%(column_0_label)s",
     "uq": "uq_%(table_name)s_%(column_0_N_name)s",
@@ -14,6 +16,11 @@ _NAMING_CONVENTION = {
     "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
     "pk": "pk_%(table_name)s",
 }
+
+
+def _default_headword_clean(context) -> str:
+    """Derive `headword_clean` from the row's `headword` when an insert does not set it."""
+    return clean_headword(context.get_current_parameters()["headword"])
 
 
 class Base(DeclarativeBase):
@@ -39,7 +46,9 @@ class DictionaryEntry(Base):
     entry_type : str
         Python class name of the originating entry dataclass.
     headword : str
-        The primary lookup term.
+        The primary lookup term, as displayed (may carry a homograph number).
+    headword_clean : str
+        Lowercase, normalised headword without its homograph number, used for matching.
     embed_text : str
         Flattened text used to generate the embedding vector.
     data : dict
@@ -56,6 +65,9 @@ class DictionaryEntry(Base):
     source: Mapped[str] = mapped_column(Text, nullable=False, index=True)
     entry_type: Mapped[str] = mapped_column(Text, nullable=False, index=True)
     headword: Mapped[str] = mapped_column(Text, nullable=False, index=True)
+    headword_clean: Mapped[str] = mapped_column(
+        Text, nullable=False, index=True, default=_default_headword_clean
+    )
     embed_text: Mapped[str] = mapped_column(Text, nullable=False)
     data: Mapped[dict] = mapped_column(JSONB, nullable=False)
     embedding: Mapped[list[float]] = mapped_column(Vector(768), nullable=True)

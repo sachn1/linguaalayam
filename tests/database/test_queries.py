@@ -1,6 +1,11 @@
 """Tests for batch_insert and get_ingested_headwords in database/queries.py."""
 
-from linguaalayam.database.queries import batch_insert, get_ingested_headwords
+from linguaalayam.database.queries import (
+    batch_insert,
+    exact_search,
+    get_ingested_headwords,
+    levenshtein_search,
+)
 from linguaalayam.database.session import get_session
 from linguaalayam.models.entries import OlamEntry
 from linguaalayam.models.orm import DictionaryEntry
@@ -100,3 +105,78 @@ class TestGetIngestedHeadwords:
         """Return type should always be a set."""
         with get_session(session_factory) as session:
             assert isinstance(get_ingested_headwords(session, "olam_enml"), set)
+
+
+class TestHeadwordClean:
+    """headword_clean is filled on insert and drives case- and number-insensitive matching."""
+
+    def test_batch_insert_stores_lowercase_clean_headword(self, session_factory):
+        """A capitalised headword is stored lowercase in headword_clean."""
+        with get_session(session_factory) as session:
+            batch_insert(session, [_entry("Cat")], [_vector()])
+
+        with get_session(session_factory) as session:
+            row = session.query(DictionaryEntry).one()
+            assert (row.headword, row.headword_clean) == ("Cat", "cat")
+
+    def test_batch_insert_strips_homograph_number(self, session_factory):
+        """A numbered homograph keeps its number in headword but not in headword_clean."""
+        with get_session(session_factory) as session:
+            batch_insert(session, [_entry("plump-2")], [_vector()])
+
+        with get_session(session_factory) as session:
+            assert session.query(DictionaryEntry).one().headword_clean == "plump"
+
+    def test_orm_default_fills_headword_clean_when_unset(self, session_factory):
+        """An entry added without headword_clean gets it derived from headword."""
+        with get_session(session_factory) as session:
+            session.add(
+                DictionaryEntry(
+                    source="datuk", entry_type="DatukEntry", headword="പുഴ1", embed_text="x", data={}
+                )
+            )
+
+        with get_session(session_factory) as session:
+            assert session.query(DictionaryEntry).one().headword_clean == "പുഴ"
+
+    def test_exact_search_without_number_finds_every_homograph(self, session_factory):
+        """Searching പുഴ returns പുഴ1 and പുഴ2 but not an unrelated headword."""
+        with get_session(session_factory) as session:
+            batch_insert(session, [_entry("പുഴ1"), _entry("പുഴ2"), _entry("പുഴു")], [_vector()] * 3)
+
+        with get_session(session_factory) as session:
+            found = {e.headword for e in exact_search(session, "പുഴ")}
+        assert found == {"പുഴ1", "പുഴ2"}
+
+    def test_exact_search_with_number_finds_only_that_homograph(self, session_factory):
+        """Searching പുഴ2 returns only പുഴ2."""
+        with get_session(session_factory) as session:
+            batch_insert(session, [_entry("പുഴ1"), _entry("പുഴ2")], [_vector()] * 2)
+
+        with get_session(session_factory) as session:
+            found = {e.headword for e in exact_search(session, "പുഴ2")}
+        assert found == {"പുഴ2"}
+
+    def test_exact_search_ignores_case(self, session_factory):
+        """Searching cat finds the capitalised headword Cat."""
+        with get_session(session_factory) as session:
+            batch_insert(session, [_entry("Cat")], [_vector()])
+
+        with get_session(session_factory) as session:
+            assert [e.headword for e in exact_search(session, "cat")] == ["Cat"]
+
+    def test_exact_search_accepts_legacy_chillu_spelling(self, session_factory):
+        """A query typed with consonant + virama + ZWJ finds the atomic-chillu headword."""
+        with get_session(session_factory) as session:
+            batch_insert(session, [_entry("ഇവൻ")], [_vector()])
+
+        with get_session(session_factory) as session:
+            assert [e.headword for e in exact_search(session, "ഇവന്\u200d")] == ["ഇവൻ"]
+
+    def test_levenshtein_fallback_matches_clean_headword(self, session_factory):
+        """The non-Postgres fallback matches a mixed-case query against the clean headword."""
+        with get_session(session_factory) as session:
+            batch_insert(session, [_entry("Cat")], [_vector()])
+
+        with get_session(session_factory) as session:
+            assert [e.headword for e, _ in levenshtein_search(session, "CAT")] == ["Cat"]

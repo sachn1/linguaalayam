@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from linguaalayam.models.entries import Embeddable
 from linguaalayam.models.orm import DictionaryEntry
+from linguaalayam.normalisation import clean_headword, normalise_malayalam, strip_homograph_suffix
 
 
 def batch_insert(
@@ -37,6 +38,7 @@ def batch_insert(
             "source": entry.source,
             "entry_type": type(entry).__name__,
             "headword": entry.headword,
+            "headword_clean": clean_headword(entry.headword),
             "embed_text": entry.to_embed_text(),
             "data": asdict(entry),  # type: ignore[call-overload]
             "embedding": vector,
@@ -107,18 +109,26 @@ def exact_search(
     headword: str,
     source: str | list[str] | None = None,
 ) -> list[DictionaryEntry]:
-    """Return entries whose headword is a case-insensitive exact match.
+    """Return entries whose headword matches exactly, ignoring case and spelling variants.
+
+    A query without a trailing number matches every numbered homograph of that
+    headword (``പുഴ`` finds ``പുഴ1``, ``പുഴ2``); a query that ends in a number
+    (``പുഴ1``) matches only that entry.
 
     Parameters
     ----------
     session : Session
         SQLAlchemy session to use for the query.
     headword : str
-        The exact headword to look up (case-insensitive).
+        The headword to look up.
     source : str | list[str] | None, optional
         Source identifier(s) to filter by, by default None
     """
-    stmt = select(DictionaryEntry).where(func.lower(DictionaryEntry.headword) == headword.lower())
+    query = normalise_malayalam(headword.strip()).lower()
+    if strip_homograph_suffix(query) != query:
+        stmt = select(DictionaryEntry).where(func.lower(DictionaryEntry.headword) == query)
+    else:
+        stmt = select(DictionaryEntry).where(DictionaryEntry.headword_clean == query)
     if isinstance(source, list):
         stmt = stmt.where(DictionaryEntry.source.in_(source))
     elif source:
@@ -133,13 +143,15 @@ def levenshtein_search(
     threshold: float = 0.75,
     limit: int = 10,
 ) -> list[tuple[DictionaryEntry, float]]:
-    """Return entries whose headword is edit-distance-similar to query (fuzzystrmatch).
+    """Return entries whose clean headword is edit-distance-similar to query (fuzzystrmatch).
 
     Returns (entry, score) tuples where score is normalized similarity,
-    ``1 - levenshtein(headword, query) / max(len(headword), len(query))`` ∈ [0, 1] —
+    ``1 - levenshtein(headword_clean, query) / max(len(headword_clean), len(query))`` ∈ [0, 1] —
     a one-character edit costs the same regardless of word length, so short words
     aren't penalized the way a ratio-based string metric would be (see
-    docs/architecture.md's RAG pipeline section). Falls back to ILIKE with
+    docs/architecture.md's RAG pipeline section). Case, spelling variants and homograph
+    numbers are ignored on both sides, so ``cat`` matches ``Cat`` and ``പുഴ`` matches
+    ``പുഴ1`` at 1.0. Falls back to LIKE on the clean headword with
     score=1.0 for non-Postgres dialects (e.g. SQLite in tests) — fuzzystrmatch
     has no SQLite equivalent.
 
@@ -159,11 +171,12 @@ def levenshtein_search(
     limit : int, optional
         Maximum number of results to return, by default 10
     """
+    query = clean_headword(query)
     if session.get_bind().dialect.name == "postgresql":
         max_len = func.greatest(
-            func.char_length(DictionaryEntry.headword), func.char_length(query), 1
+            func.char_length(DictionaryEntry.headword_clean), func.char_length(query), 1
         )
-        score = 1.0 - func.levenshtein(DictionaryEntry.headword, query) / cast(max_len, Float)
+        score = 1.0 - func.levenshtein(DictionaryEntry.headword_clean, query) / cast(max_len, Float)
         stmt = (
             select(DictionaryEntry, score.label("score"))
             .where(score > threshold)
@@ -176,7 +189,11 @@ def levenshtein_search(
             stmt = stmt.where(DictionaryEntry.source == source)
         return [(row[0], round(float(row[1]), 4)) for row in session.execute(stmt)]
 
-    stmt = select(DictionaryEntry).where(DictionaryEntry.headword.ilike(f"%{query}%")).limit(limit)
+    stmt = (
+        select(DictionaryEntry)
+        .where(DictionaryEntry.headword_clean.like(f"%{query}%"))
+        .limit(limit)
+    )
     if isinstance(source, list):
         stmt = stmt.where(DictionaryEntry.source.in_(source))
     elif source:
