@@ -1,3 +1,9 @@
+## v2.16.0 (2026-12-31)
+
+### Feat
+
+- add a clean headword lookup table so search ignores case, spelling variants and homograph numbers (#58)
+
 ## v2.15.4 (2026-12-31)
 
 ### Fix
