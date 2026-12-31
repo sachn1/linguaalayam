@@ -1,4 +1,4 @@
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE_STATIC = `linguaalayam-static-${VERSION}`;
 const CACHE_PAGES = `linguaalayam-pages-${VERSION}`;
 

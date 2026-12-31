@@ -5,14 +5,18 @@
 set -euo pipefail
 
 SRC="node_modules/jayasree/src"
+FONT_SRC="node_modules/@jayasree-stroke/ml-font"
 DEST="linguaalayam/static/vendor/jayasree"
 
-if [[ ! -d "$SRC" ]]; then
-    echo "ERROR: ${SRC} not found. Run 'npm install' first." >&2
+if [[ ! -d "$SRC" || ! -d "$FONT_SRC" ]]; then
+    echo "ERROR: ${SRC} or ${FONT_SRC} not found. Run 'npm install' first." >&2
     exit 1
 fi
 
-mkdir -p "$DEST"
-cp "$SRC/index.js" "$SRC/style.css" "$SRC/glyph-data.json" "$SRC/stroke-data.json" "$DEST/"
+rm -rf "$DEST"
+mkdir -p "$DEST/ml-font"
+cp "$SRC/index.js" "$SRC/style.css" "$DEST/"
+# The OFL requires the licence texts to travel with the font data.
+cp "$FONT_SRC"/{index.js,glyph-data.json,stroke-data.json,LICENSE-DATA} "$FONT_SRC"/OFL-*.txt "$DEST/ml-font/"
 
-echo "Synced jayasree $(node -p "require('./node_modules/jayasree/package.json').version") into ${DEST}"
+echo "Synced jayasree $(node -p "require('./${SRC}/../package.json').version") and ml-font $(node -p "require('./${FONT_SRC}/package.json').version") into ${DEST}"
