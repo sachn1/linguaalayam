@@ -16,6 +16,15 @@ def test_malayalam_to_roman_basic():
     assert not any("ഀ" <= c <= "ൿ" for c in result)
 
 
+def test_malayalam_to_roman_strips_control_characters_from_ml2en_gaps():
+    """ml2en's own table has a real gap for some word-final consonant clusters
+    (e.g. "ചിലമ്പ്" -> "chilamp\\x01" from the underlying library) — never leak
+    that into our output."""
+    result = malayalam_to_roman("ചിലമ്പ്")
+    assert result.isprintable()
+    assert "\x01" not in result
+
+
 def test_normalize_roman_strips_diacritics():
     assert normalize_roman("ōṭuka") == "otuka"
     assert normalize_roman("ĀB") == "ab"

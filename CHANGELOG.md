@@ -1,3 +1,27 @@
+## v2.15.4 (2026-12-31)
+
+### Fix
+
+- prefer a confident whole-phrase match over per-word decomposition (#57)
+
+## v2.15.3 (2026-12-31)
+
+### Refactor
+
+- share Manglish resolution between the web UI and the eval harness (#56)
+
+## v2.15.2 (2026-12-31)
+
+### Fix
+
+- stop rewriting chillu letters and show only reliable mlmorph labels (#55)
+
+## v2.15.1 (2026-12-31)
+
+### Fix
+
+- make edit-distance fuzzy search case-insensitive (#54)
+
 ## v2.15.0 (2026-10-19)
 
 ### Fix

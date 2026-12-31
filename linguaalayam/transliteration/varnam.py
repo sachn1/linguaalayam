@@ -64,6 +64,12 @@ def manglish_to_malayalam(word: str) -> list[str]:
     except httpx.RequestError as exc:
         log.warning("Varnam API request failed for %r: %s", word, exc)
         return []
+    except httpx.InvalidURL:
+        # Not a httpx.RequestError subclass, so needs its own handler — a word
+        # containing control characters (e.g. from a malformed upstream
+        # romanisation) makes an unparseable URL, not a network failure.
+        log.warning("Varnam API request URL invalid for %r", word)
+        return []
 
     try:
         data = response.json()

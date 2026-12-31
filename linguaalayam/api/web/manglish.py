@@ -6,8 +6,9 @@ from fastapi import Request
 
 from linguaalayam.api.web.confidence import has_confident_result
 from linguaalayam.observability import log_feature_event
+from linguaalayam.rag.manglish import resolve_manglish_candidates
 from linguaalayam.rag.tools import DictionaryTools
-from linguaalayam.transliteration import is_latin_script, roman_to_malayalam_candidates
+from linguaalayam.transliteration import is_latin_script
 
 _MAX_SUGGESTIONS = 5
 
@@ -67,23 +68,14 @@ def resolve_manglish(
     if not is_latin_script(headword) or (translation and translation.was_translated):
         return ManglishResolution(headword=headword, results=results)
 
-    from linguaalayam.transliteration.varnam import manglish_to_malayalam  # lazy import
-
     already_confident = has_confident_result(results)
-    manglish_query = headword.lower()
-    ml_candidates = manglish_to_malayalam(manglish_query)
-    if ml_candidates:
+    resolution = resolve_manglish_candidates(
+        headword, tools, src, try_local_fallback=not already_confident
+    )
+    if resolution.varnam_had_results:
         log_feature_event("varnam", request, query=headword)
-    elif not already_confident:
-        ml_candidates = roman_to_malayalam_candidates(manglish_query)
 
-    candidates_with_entries: list[tuple[str, list[dict]]] = []
-    for ml_candidate in ml_candidates:
-        candidate_results = tools.exact_lookup(ml_candidate, source=src) or tools.lemma_lookup(
-            ml_candidate, source=src
-        )
-        if candidate_results:
-            candidates_with_entries.append((ml_candidate, candidate_results))
+    candidates_with_entries = resolution.candidates
 
     if not candidates_with_entries:
         return ManglishResolution(headword=headword, results=results)

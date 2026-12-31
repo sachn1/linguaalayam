@@ -160,6 +160,23 @@ class TestLevenshteinSearchPostgres:
         levenshtein_search(mock_session, "run", source="olam_enml")
         mock_session.execute.assert_called_once()
 
+    def test_levenshtein_is_case_insensitive(self):
+        """'EnFold' is compared lowercased against the lowercase clean headword column."""
+        from sqlalchemy.dialects import postgresql
+
+        mock_session = MagicMock()
+        mock_session.get_bind.return_value.dialect.name = "postgresql"
+        mock_session.execute.return_value = []
+
+        levenshtein_search(mock_session, "EnFold")
+
+        stmt = mock_session.execute.call_args.args[0]
+        compiled = stmt.compile(
+            dialect=postgresql.dialect(), compile_kwargs={"literal_binds": True}
+        )
+        sql = str(compiled)
+        assert "levenshtein(headword_lookup.headword_clean, 'enfold')" in sql
+
     def test_levenshtein_default_threshold_is_0_75(self):
         """Default threshold should be 0.75, the F2/recall-favoring value from research
         — not the old 0.3 pg_trgm default, which would be nonsensical on this scale."""
