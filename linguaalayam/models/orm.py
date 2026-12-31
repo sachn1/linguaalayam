@@ -3,7 +3,7 @@
 import datetime
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import DateTime, Index, Integer, MetaData, Text, UniqueConstraint, func
+from sqlalchemy import DateTime, ForeignKey, Index, Integer, MetaData, Text, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -39,7 +39,7 @@ class DictionaryEntry(Base):
     entry_type : str
         Python class name of the originating entry dataclass.
     headword : str
-        The primary lookup term.
+        The primary lookup term, as displayed (may carry a homograph number).
     embed_text : str
         Flattened text used to generate the embedding vector.
     data : dict
@@ -78,3 +78,26 @@ class DictionaryEntry(Base):
     def __repr__(self) -> str:
         """Return a concise string representation showing id, headword, and source."""
         return f"<DictionaryEntry id={self.id} headword={self.headword!r} source={self.source!r}>"
+
+
+class HeadwordLookup(Base):
+    """Side table holding each entry's clean headword, kept apart from the wide vector rows.
+
+    ``headword_clean`` is the lowercase, normalised headword without its homograph
+    number, used for matching. It lives here because updating a column on
+    ``dictionary_entries`` rewrites every 3 KB embedding row and its HNSW index entry.
+
+    Attributes
+    ----------
+    entry_id : int
+        Primary key and foreign key to ``dictionary_entries.id``; deleted with its entry.
+    headword_clean : str
+        Lowercase, normalised headword without its homograph number.
+    """
+
+    __tablename__ = "headword_lookup"
+
+    entry_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("dictionary_entries.id", ondelete="CASCADE"), primary_key=True
+    )
+    headword_clean: Mapped[str] = mapped_column(Text, nullable=False, index=True)

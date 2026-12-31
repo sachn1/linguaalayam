@@ -7,7 +7,8 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
 from linguaalayam.models.entries import Embeddable
-from linguaalayam.models.orm import DictionaryEntry
+from linguaalayam.models.orm import DictionaryEntry, HeadwordLookup
+from linguaalayam.normalisation import clean_headword, normalise_malayalam, strip_homograph_suffix
 
 
 def batch_insert(
@@ -59,6 +60,26 @@ def batch_insert(
         if new_rows:
             session.execute(DictionaryEntry.__table__.insert(), new_rows)
 
+    _insert_missing_lookups(session, {r["source"] for r in rows}, {r["headword"] for r in rows})
+
+
+def _insert_missing_lookups(session: Session, sources: set[str], headwords: set[str]) -> None:
+    """Add the clean-headword row for every matching entry that does not have one yet."""
+    missing = session.execute(
+        select(DictionaryEntry.id, DictionaryEntry.headword)
+        .outerjoin(HeadwordLookup, HeadwordLookup.entry_id == DictionaryEntry.id)
+        .where(
+            HeadwordLookup.entry_id.is_(None),
+            DictionaryEntry.source.in_(sources),
+            DictionaryEntry.headword.in_(headwords),
+        )
+    ).all()
+    if missing:
+        session.execute(
+            HeadwordLookup.__table__.insert(),
+            [{"entry_id": i, "headword_clean": clean_headword(h)} for i, h in missing],
+        )
+
 
 def similarity_search(
     session: Session,
@@ -107,18 +128,30 @@ def exact_search(
     headword: str,
     source: str | list[str] | None = None,
 ) -> list[DictionaryEntry]:
-    """Return entries whose headword is a case-insensitive exact match.
+    """Return entries whose headword matches exactly, ignoring case and spelling variants.
+
+    A query without a trailing number matches every numbered homograph of that
+    headword (``പുഴ`` finds ``പുഴ1``, ``പുഴ2``); a query that ends in a number
+    (``പുഴ1``) matches only that entry.
 
     Parameters
     ----------
     session : Session
         SQLAlchemy session to use for the query.
     headword : str
-        The exact headword to look up (case-insensitive).
+        The headword to look up.
     source : str | list[str] | None, optional
         Source identifier(s) to filter by, by default None
     """
-    stmt = select(DictionaryEntry).where(func.lower(DictionaryEntry.headword) == headword.lower())
+    query = normalise_malayalam(headword.strip()).lower()
+    if strip_homograph_suffix(query) != query:
+        stmt = select(DictionaryEntry).where(func.lower(DictionaryEntry.headword) == query)
+    else:
+        stmt = (
+            select(DictionaryEntry)
+            .join(HeadwordLookup, HeadwordLookup.entry_id == DictionaryEntry.id)
+            .where(HeadwordLookup.headword_clean == query)
+        )
     if isinstance(source, list):
         stmt = stmt.where(DictionaryEntry.source.in_(source))
     elif source:
@@ -133,13 +166,15 @@ def levenshtein_search(
     threshold: float = 0.75,
     limit: int = 10,
 ) -> list[tuple[DictionaryEntry, float]]:
-    """Return entries whose headword is edit-distance-similar to query (fuzzystrmatch).
+    """Return entries whose clean headword is edit-distance-similar to query (fuzzystrmatch).
 
     Returns (entry, score) tuples where score is normalized similarity,
-    ``1 - levenshtein(headword, query) / max(len(headword), len(query))`` ∈ [0, 1] —
+    ``1 - levenshtein(headword_clean, query) / max(len(headword_clean), len(query))`` ∈ [0, 1] —
     a one-character edit costs the same regardless of word length, so short words
     aren't penalized the way a ratio-based string metric would be (see
-    docs/architecture.md's RAG pipeline section). Falls back to ILIKE with
+    docs/architecture.md's RAG pipeline section). Case, spelling variants and homograph
+    numbers are ignored on both sides, so ``cat`` matches ``Cat`` and ``പുഴ`` matches
+    ``പുഴ1`` at 1.0. Falls back to LIKE on the clean headword with
     score=1.0 for non-Postgres dialects (e.g. SQLite in tests) — fuzzystrmatch
     has no SQLite equivalent.
 
@@ -159,13 +194,15 @@ def levenshtein_search(
     limit : int, optional
         Maximum number of results to return, by default 10
     """
+    query = clean_headword(query)
     if session.get_bind().dialect.name == "postgresql":
-        headword_lower = func.lower(DictionaryEntry.headword)
-        query_lower = query.lower()
-        max_len = func.greatest(func.char_length(headword_lower), func.char_length(query_lower), 1)
-        score = 1.0 - func.levenshtein(headword_lower, query_lower) / cast(max_len, Float)
+        max_len = func.greatest(
+            func.char_length(HeadwordLookup.headword_clean), func.char_length(query), 1
+        )
+        score = 1.0 - func.levenshtein(HeadwordLookup.headword_clean, query) / cast(max_len, Float)
         stmt = (
             select(DictionaryEntry, score.label("score"))
+            .join(HeadwordLookup, HeadwordLookup.entry_id == DictionaryEntry.id)
             .where(score > threshold)
             .order_by(score.desc())
             .limit(limit)
@@ -176,7 +213,12 @@ def levenshtein_search(
             stmt = stmt.where(DictionaryEntry.source == source)
         return [(row[0], round(float(row[1]), 4)) for row in session.execute(stmt)]
 
-    stmt = select(DictionaryEntry).where(DictionaryEntry.headword.ilike(f"%{query}%")).limit(limit)
+    stmt = (
+        select(DictionaryEntry)
+        .join(HeadwordLookup, HeadwordLookup.entry_id == DictionaryEntry.id)
+        .where(HeadwordLookup.headword_clean.like(f"%{query}%"))
+        .limit(limit)
+    )
     if isinstance(source, list):
         stmt = stmt.where(DictionaryEntry.source.in_(source))
     elif source:

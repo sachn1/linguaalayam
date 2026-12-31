@@ -35,18 +35,20 @@ class TestBatchInsertPostgres:
     """batch_insert Postgres ON CONFLICT path (mock session)."""
 
     def test_uses_pg_upsert(self):
-        """Should call pg_insert and execute the conflict-do-nothing statement."""
+        """Should upsert first, then look up and insert the side-table rows."""
         mock_session = MagicMock()
         mock_session.get_bind.return_value.dialect.name = "postgresql"
 
         with patch("linguaalayam.database.queries.pg_insert") as mock_pg:
             mock_stmt = MagicMock()
             mock_pg.return_value = mock_stmt
+            mock_stmt.values.return_value = mock_stmt
             mock_stmt.on_conflict_do_nothing.return_value = mock_stmt
             batch_insert(mock_session, [_entry()], [_vec()])
 
         mock_pg.assert_called_once()
-        mock_session.execute.assert_called_once()
+        assert mock_session.execute.call_args_list[0].args[0] is mock_stmt
+        assert mock_session.execute.call_count == 3
 
 
 # ---------------------------------------------------------------------------
@@ -159,7 +161,7 @@ class TestLevenshteinSearchPostgres:
         mock_session.execute.assert_called_once()
 
     def test_levenshtein_is_case_insensitive(self):
-        """'enfold' vs the capitalised headword 'Enfold' must compare lowercased on both sides."""
+        """'EnFold' is compared lowercased against the lowercase clean headword column."""
         from sqlalchemy.dialects import postgresql
 
         mock_session = MagicMock()
@@ -173,7 +175,7 @@ class TestLevenshteinSearchPostgres:
             dialect=postgresql.dialect(), compile_kwargs={"literal_binds": True}
         )
         sql = str(compiled)
-        assert "levenshtein(lower(dictionary_entries.headword), 'enfold')" in sql
+        assert "levenshtein(headword_lookup.headword_clean, 'enfold')" in sql
 
     def test_levenshtein_default_threshold_is_0_75(self):
         """Default threshold should be 0.75, the F2/recall-favoring value from research
