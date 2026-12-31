@@ -402,7 +402,7 @@ function toggleSenses(btn, id) {
     : count + ' sense' + (count !== 1 ? 's' : '') + ' — expand';
 }
 
-// Lazy-loaded once per page — jayasree's glyph/stroke data is ~11.6MB, only
+// Lazy-loaded once per page — jayasree's glyph/stroke data is ~8MB, only
 // fetched the first time someone actually clicks a trace button.
 let _jayasreeModule = null;
 function loadJayasree() {
@@ -414,7 +414,10 @@ function loadJayasree() {
       link.href = '/static/vendor/jayasree/style.css';
       document.head.appendChild(link);
     }
-    _jayasreeModule = import('/static/vendor/jayasree/index.js');
+    _jayasreeModule = Promise.all([
+      import('/static/vendor/jayasree/index.js'),
+      import('/static/vendor/jayasree/ml-font/index.js'),
+    ]).then(([engine, font]) => ({ ...engine, ...font }));
   }
   return _jayasreeModule;
 }
@@ -441,7 +444,7 @@ async function traceWord(btn, word) {
   }
 
   // Guards against a second click landing here while the first click's
-  // fetch of jayasree's ~11.6MB data is still in flight — without this,
+  // fetch of jayasree's ~8MB data is still in flight — without this,
   // the second call would tear down the DOM the first call is about to
   // build into partway through.
   if (stage.dataset.loading) return;
@@ -449,7 +452,7 @@ async function traceWord(btn, word) {
 
   stage.innerHTML = '<div class="trace-loading"><span class="trace-spinner"></span> Loading handwriting data…</div>';
   try {
-    const { createStrokeWriter } = await loadJayasree();
+    const { createStrokeWriter, glyphData, strokeData, writerOptions } = await loadJayasree();
     stage.innerHTML = '';
     const controls = document.createElement('div');
     controls.className = 'trace-controls';
@@ -461,9 +464,9 @@ async function traceWord(btn, word) {
     const writerContainer = document.createElement('div');
     writerContainer.className = 'trace-writer';
     stage.appendChild(writerContainer);
-    const writer = createStrokeWriter(writerContainer);
-    await writer.load();
-    await writer.loadStrokes();
+    const writer = createStrokeWriter(writerContainer, writerOptions);
+    await writer.load(glyphData);
+    await writer.loadStrokes(strokeData);
     controls.querySelector('.replay-btn').addEventListener('click', () => {
       writer.play(word, { speed: parseFloat(slider.value) });
     });
