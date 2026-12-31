@@ -137,7 +137,7 @@ for the real web-path flow.
 | `linguaalayam/mcp/shared.py` | `format_results()` — shared plain-text formatting used by both MCP server variants |
 | `linguaalayam/scripts/ingest.py` | Ingestion entry point with checkpoint-based resumability |
 | `linguaalayam/eval/` | Evaluation harness — `eval-retrieval` (CI-wired, retrieval-only metrics: hit@1, hit@k, MRR, tool attribution) plus standalone tooling for preparing eval datasets and comparing embedding models; LLM answer/grounding quality is not covered here |
-| `linguaalayam/translation/` | `TranslationService` ABC + `NoOpTranslationService` (default) and `MarianTranslationService` (disabled by default — see roadmap backlog) |
+| `linguaalayam/translation/` | `TranslationService` ABC + `NoOpTranslationService` (default) and `MarianTranslationService` (disabled by default — see TASK-53 on the project board) |
 | `linguaalayam/transliteration/` | `core.py` (formal romanisation schemes), `morphology.py` (mlmorph-based analysis), `varnam.py` (informal Manglish via the Varnam API) |
 | `linguaalayam/observability/` | Traffic/usage analytics — `RequestLog` ORM model, `RequestLoggingMiddleware` (ASGI, logs only non-bot `/search` requests with a non-empty query — not every request), `log_feature_event()` for non-request analytics events (e.g. Varnam manglish fallback), query helpers (`traffic_by_route_type`, `top_queries`, `top_clients`, `top_outbound_clicks`) |
 | `linguaalayam/api/web/` | HTMX web UI package — `routes.py` (the most-changed module, orchestrates `/search`), `llm.py`, `manglish.py`, `decomposition.py` + `synthesis.py` (per-word fallback and citation-grounded AI Answer), `presentation.py`, `confidence.py`, `templates.py`/`prompts.py`; see `docs/architecture.md`'s module table for the per-file breakdown |
@@ -159,6 +159,10 @@ Config lives in `config/` with override groups:
 ### Database schema
 
 Table `dictionary_entries`: `source` + `headword` have a UNIQUE constraint (ON CONFLICT DO NOTHING). The `headword_lookup` side table (`entry_id`, `headword_clean`: normalised, lowercase, homograph number stripped; filled at ingest) is what exact and fuzzy matching use, kept apart from the wide vector rows so adding or changing it never rewrites them, so `cat` finds `Cat` and `പുഴ` finds `പുഴ1`. HNSW index on the embedding column (`m=16, ef_construction=64`, cosine distance).
+
+## Project board
+
+Planned work is on the Backlog.md board in `backlog/` (`make project-board`). Read the board before starting, work one task per PR, and keep task PRs (board only) separate from implementation PRs. The full etiquette is in [CONTRIBUTING.md](CONTRIBUTING.md#planning-and-the-project-board).
 
 ## Adding a new corpus
 

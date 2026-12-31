@@ -123,7 +123,7 @@ Corpus files (`data/`) and database snapshots (`linguaalayam.sql.gz`) are tracke
 
 - [User guide](docs/user-guide.md): search modes, corpora, AI synthesis explained
 - [Architecture](docs/architecture.md): system flow, module reference, tech stack
-- [Roadmap](docs/roadmap.md): versioned goals
+- [Project board](CONTRIBUTING.md#planning-and-the-project-board): planned work, milestones and decisions (`make project-board`)
 - [Setup](docs/setup.md): database, environment, migrations, corpora
 - [API docs](https://linguaalayam.org/docs): live OpenAPI / Swagger UI
 - [MCP server](linguaalayam/mcp/README.md): tools, resources, testing

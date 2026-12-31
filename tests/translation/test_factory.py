@@ -11,8 +11,7 @@ class TestBuildTranslationService:
     """build_translation_service backend selection."""
 
     def test_default_backend_is_noop(self):
-        """Default should be noop — Marian is disabled until a better model
-        is evaluated (see docs/roadmap.md's backlog)."""
+        """Default should be noop — Marian is disabled until a better model is evaluated."""
         assert isinstance(build_translation_service(), NoOpTranslationService)
 
     def test_noop_backend_explicit(self):

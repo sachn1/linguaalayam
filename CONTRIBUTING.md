@@ -6,6 +6,22 @@ For anything beyond a small bug fix, **open an issue first** to discuss the chan
 
 ---
 
+## Planning and the project board
+
+Planned work lives on a [Backlog.md](https://github.com/MrLesk/Backlog.md) board in `backlog/`, on `master`. Run `make project-board` and open http://localhost:6420 to browse it. For first time contributors, it is recommended to spend some time on the milestones first.
+
+Planning and implementing are separate pull requests:
+
+1. **Idea or bug: open an issue, or go straight to a task PR.** Anyone can do either.
+2. **Task PR: small, board only.** Add one task file under `backlog/tasks/` with status `Proposed`: a title, why it matters, and acceptance criteria. The PR changes only `backlog/`, is titled `docs: add task for ...` and contains no code. The maintainer then accepts it (`To Do`), reshapes it, or declines it. Merging a task PR changes no behaviour.
+3. **Implementation PR: separate.** Pick a `To Do` task, assign yourself and set it `In Progress`. Branch as `feature/...` or `bugfix/...`, and put `Task: TASK-<n>` in the PR description. The PR carries the code, tests and docs, and moves only its own task to `Done` with a short final summary.
+4. **One task per implementation PR.** Do not add or edit other tasks in it; that is a task PR. Do not create milestones in a task PR.
+5. **Agents follow the same rules.** Read the board before starting, work one task, and never mark a task `Done` before its PR merges.
+
+Statuses run `Proposed` → `To Do` → `In Progress` → `Done`; the maintainer archives old `Done` tasks. Until the deploy workflow ignores `backlog/**`, merging a board-only PR still triggers a deploy (TASK-63). Opening the task PR automatically from a labelled issue is an idea, not built yet (TASK-66).
+
+---
+
 ## Development setup
 
 ```bash
@@ -99,6 +115,7 @@ No Python change is needed in `ingest.py`. See [CLAUDE.md](CLAUDE.md) for detail
 ## Pull request checklist
 
 - Targets `master`
+- Names its board task (`Task: TASK-<n>`), or is a board-only task PR
 - Follows conventional commit format
 - All tests pass (`poetry run pytest`)
 - Linter clean (`poetry run ruff check .`)

@@ -13,8 +13,8 @@ def build_translation_service(backend: str = "noop") -> TranslationService:
     backend : str, optional
         Backend identifier — ``"noop"`` (default) disables translation
         entirely, passing non-EN/ML queries through unchanged; ``"marian"``
-        uses Helsinki-NLP/opus-mt-mul-en. See docs/roadmap.md's backlog for
-        why Marian is disabled by default. Set ``TRANSLATION_BACKEND=marian``
+        uses Helsinki-NLP/opus-mt-mul-en, which is disabled by default because it is
+        unreliable across several languages. Set ``TRANSLATION_BACKEND=marian``
         to re-enable it.
 
     Returns

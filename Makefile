@@ -1,4 +1,4 @@
-.PHONY: install install-local check lint format test ingest ingest-debug rag mcp web docker-app-stop docker-app-start docker-app-rebuild sync-jayasree mlflow
+.PHONY: install install-local check lint format test ingest ingest-debug rag mcp web docker-app-stop docker-app-start docker-app-rebuild sync-jayasree mlflow project-board
 
 # Standard install (CPU torch — matches CI and production)
 install:
@@ -67,3 +67,8 @@ docker-app-rebuild:
 # (runs logged under the 'retrieval_pipeline' experiment). http://localhost:5001
 mlflow:
 	poetry run mlflow ui --port 5001
+
+# Serves the Backlog.md project board (tasks, milestones, docs, decisions from backlog/).
+# Open http://localhost:6420 — needs Node; fetches backlog.md via npx on first run.
+project-board:
+	npx --yes backlog.md browser --no-open --port 6420
