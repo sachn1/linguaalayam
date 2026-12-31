@@ -1,3 +1,9 @@
+## v2.17.0 (2026-12-31)
+
+### Feat
+
+- expand eval intent coverage with hand-curated sets, homograph-aware scoring and bootstrap CIs (#59)
+
 ## v2.16.0 (2026-12-31)
 
 ### Feat
