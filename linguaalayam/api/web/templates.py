@@ -5,10 +5,12 @@ from pathlib import Path
 
 from fastapi.templating import Jinja2Templates
 
+from linguaalayam.normalisation import strip_homograph_suffix
 from linguaalayam.transliteration import malayalam_to_roman
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).resolve().parents[2] / "templates"))
 TEMPLATES.env.filters["romanise_ml"] = malayalam_to_roman
+TEMPLATES.env.filters["strip_homograph"] = strip_homograph_suffix
 TEMPLATES.env.globals["app_version"] = importlib.metadata.version("linguaalayam")
 
 
