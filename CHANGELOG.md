@@ -1,3 +1,9 @@
+## v2.17.3 (2027-01-01)
+
+### Fix
+
+- bump jayasree to 1.0.2 and drop the clipping and speed workarounds (#64)
+
 ## v2.17.2 (2027-01-01)
 
 ### Fix
