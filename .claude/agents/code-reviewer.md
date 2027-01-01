@@ -30,8 +30,14 @@ Scope your review to the diff or files you were pointed at, not the whole repo, 
 **Docs and docstrings**
 - Any public function/class whose behavior changed but whose docstring still describes the old behavior.
 - New public functions/classes with no docstring where the surrounding module's convention has one.
-- `CLAUDE.md`, `docs/architecture.md`, `docs/user-guide.md`, module-level `README.md` files (`linguaalayam/eval/README.md`, `linguaalayam/rag/README.md`) — flag when the diff changes a command, config default, module boundary, or architecture flow those files describe but doesn't update them.
+- `CLAUDE.md`, `CONTRIBUTING.md`, `docs/architecture.md`, `docs/morphology.md`, `docs/user-guide.md`, module-level `README.md` files (`linguaalayam/eval/README.md`, `linguaalayam/rag/README.md`) — flag when the diff changes a command, config default, module boundary, or architecture flow those files describe but doesn't update them.
 - Config changes (`config/**/*.yaml`) that aren't reflected in the relevant doc/README if that doc documents config defaults.
+
+**Project board hygiene (pull requests)**
+- A PR that changes code names its board task (`Task: TASK-<n>` in the description) and edits only that task's file under `backlog/`. Flag any other `backlog/` change in it.
+- A board-only PR changes only `backlog/`, adds `Proposed` tasks with acceptance criteria, contains no code, and creates no milestones.
+- A PR that moves its task to `Done` must contain the work that finishes it.
+- References to `docs/roadmap.md` are stale (retired in favour of the board); point them at the board.
 
 ## Output
 

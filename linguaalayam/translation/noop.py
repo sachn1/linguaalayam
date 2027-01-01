@@ -1,6 +1,4 @@
-"""No-op translation backend — default while no reliable non-EN/ML model is in
-place. See docs/roadmap.md's backlog for why Marian was disabled.
-"""
+"""No-op translation backend — the default while no reliable non-EN/ML model exists."""
 
 from linguaalayam.translation.base import TranslationResult, TranslationService
 

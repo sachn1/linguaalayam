@@ -35,8 +35,7 @@ Intent taxonomy:
   Morphology (mlmorph-generated inflected forms) — generated:
     ml_from_inflected    Inflected surface form (mlmorph Generator, <past>
                           tag only — the one tag confirmed to generate
-                          reliably; see docs/roadmap.md's "Morphology tree
-                          for search hits" backlog item) → ML lemma headword
+                          reliably) → ML lemma headword
 
   Production Manglish path (Varnam API, round-trip validated) — generated:
     ml_from_varnam_manglish  ISO-romanised spelling of a real headword,
@@ -355,9 +354,8 @@ def gen_ml_from_inflected(entries: list[dict], n: int) -> list[dict]:
     """Inflected verb surface form (mlmorph Generator, <past>) → ML lemma headword.
 
     Only the ``<past>`` tag is used — the one tag confirmed by direct testing
-    to generate reliably; ``<pres>``/``<imp>`` return empty for real roots
-    (same limitation already noted in docs/roadmap.md's "Morphology tree for
-    search hits" backlog item). A headword only qualifies if mlmorph analyses
+    to generate reliably; ``<pres>``/``<imp>`` return empty for real roots.
+    A headword only qualifies if mlmorph analyses
     it as a plain verb (``headword<v>``, not a compound decomposition).
     """
     from mlmorph import Analyser, Generator  # lazy import, matches project convention
