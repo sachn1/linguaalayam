@@ -1,3 +1,9 @@
+## v2.17.2 (2027-01-01)
+
+### Fix
+
+- stop clipping a trailing chandrakala in the handwriting trace, drop the homograph number and default to 0.5x speed (#63)
+
 ## v2.17.1 (2026-12-31)
 
 ### Fix
