@@ -3,8 +3,8 @@
   "private": true,
   "description": "Pins jayasree's version for `make sync-jayasree`. No bundler — linguaalayam serves plain JS/CSS from static/, this is only used to vendor jayasree's runtime files at build time.",
   "devDependencies": {
-    "@jayasree-stroke/ml-font": "1.0.1",
-    "jayasree": "1.0.1"
+    "@jayasree-stroke/ml-font": "1.0.2",
+    "jayasree": "1.0.2"
   },
   "dependencies": {
     "playwright": "^1.61.1"

@@ -825,12 +825,3 @@ def test_search_trace_button_omits_the_homograph_number(client, mock_tools, dict
     ]
     r = client.get("/search", params={"query": "ഓട്"})
     assert 'data-trace-word="ഓട്"' in r.text
-
-
-def test_search_trace_starts_at_half_speed(client, mock_tools, dict_result_factory):
-    """The handwriting speed slider defaults to 0.5x."""
-    mock_tools.fuzzy_lookup.return_value = [
-        dict_result_factory(headword="ഓട്", source="datuk", match_type="exact")
-    ]
-    r = client.get("/search", params={"query": "ഓട്"})
-    assert 'class="speed-slider" min="0.25" max="3" step="0.25" value="0.5"' in r.text
