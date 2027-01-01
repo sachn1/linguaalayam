@@ -166,7 +166,7 @@
     <div class="entry-header">
       <span class="headword {% if head_is_ml %}ml{% endif %}">{{ r.headword }}{% if romanise and head_is_ml %} <span class="romanised romanised-head">{{ r.headword | romanise_ml }}</span>{% endif %}</span>
       {% if head_is_ml %}
-      <button class="trace-btn" type="button" data-trace-word="{{ r.headword.split(',')[0].strip() }}" onclick="trackClick('jayasree'); traceWord(this, this.dataset.traceWord)" aria-label="Trace handwriting" data-tooltip="Watch this word written stroke by stroke">
+      <button class="trace-btn" type="button" data-trace-word="{{ r.headword.split(',')[0].strip() | strip_homograph }}" onclick="trackClick('jayasree'); traceWord(this, this.dataset.traceWord)" aria-label="Trace handwriting" data-tooltip="Watch this word written stroke by stroke">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
       </button>
       {% endif %}
@@ -379,6 +379,7 @@
   .trace-controls { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
   .speed-label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; color: var(--text-muted); }
   .speed-slider { width: 80px; height: 4px; cursor: pointer; accent-color: var(--accent); }
+  .trace-writer svg { overflow: visible; }
   .speed-value { font-size: 0.72rem; min-width: 2em; color: var(--text-muted); }
   .replay-btn { background: none; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.15rem 0.45rem; cursor: pointer; font-size: 0.85rem; color: var(--text-muted); line-height: 1; }
   .replay-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -456,7 +457,7 @@ async function traceWord(btn, word) {
     stage.innerHTML = '';
     const controls = document.createElement('div');
     controls.className = 'trace-controls';
-    controls.innerHTML = '<label class="speed-label">Speed <input type="range" class="speed-slider" min="0.25" max="3" step="0.25" value="1"> <span class="speed-value">1\u00d7</span></label> <button class="replay-btn" type="button" title="Replay">\u21bb</button>';
+    controls.innerHTML = '<label class="speed-label">Speed <input type="range" class="speed-slider" min="0.25" max="3" step="0.25" value="0.5"> <span class="speed-value">0.5\u00d7</span></label> <button class="replay-btn" type="button" title="Replay">\u21bb</button>';
     stage.appendChild(controls);
     const slider = controls.querySelector('.speed-slider');
     const speedVal = controls.querySelector('.speed-value');
